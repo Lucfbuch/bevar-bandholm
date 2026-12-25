@@ -129,8 +129,9 @@ section{padding:clamp(56px,7.5vw,112px) var(--m)}
 
 /* toppen */
 .f-helt{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#fff;min-height:min(640px,calc(100svh - 112px))}
-.f-helt-tx{align-self:center;padding:clamp(32px,3.4vw,52px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,52px) max(var(--m),calc((100vw - var(--b))/2))}
-h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);line-height:.98;max-width:10.5em}
+@media(min-width:1500px){.f-helt{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+.f-helt-tx{container-type:inline-size;align-self:center;padding:clamp(32px,3.4vw,52px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,52px) max(var(--m),calc((100vw - var(--b))/2))}
+h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),11.6cqw);line-height:.98;max-width:10.5em}
 .f-helt .f-led{max-width:27em}
 .f-helt .f-gaa{margin-top:clamp(22px,2.6vw,34px)}
 .f-helt .f-note{margin-top:14px}
