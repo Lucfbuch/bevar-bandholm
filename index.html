@@ -236,7 +236,11 @@ blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--
 @media(max-width:900px){
  body{font-size:1.0625rem}
  .f-helt{grid-template-columns:minmax(0,1fr);min-height:0}
- .f-helt-tx{padding:28px var(--m) 30px}
+ .f-helt{display:flex;flex-direction:column}
+ .f-helt-tx{display:contents}
+ .f-helt-tx>*{margin-left:var(--m);margin-right:var(--m)}
+ .f-helt h1{order:1;margin-top:24px;margin-bottom:20px;font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw)}
+ .f-kort{order:2}.f-led{order:3;margin-top:24px}.f-gaa{order:4}.f-note{order:5}.f-hvem{order:6;margin-bottom:32px}
  .f-kort{min-height:0;background:#fff;overflow:visible}
  .f-kortfelt{position:relative;inset:auto;aspect-ratio:5/4;background:#D3DDE1;overflow:hidden}
  .kort .chip{display:none}.kort .sted{font-size:56px;stroke-width:13px}.kort .lolland{font-size:50px}.kort .sted.paa{font-size:44px}
