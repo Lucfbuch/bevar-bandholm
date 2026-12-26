@@ -442,6 +442,13 @@ h1 span{display:block;text-wrap:balance}
 .kort .sted.paa{stroke:none}
 .kort .chip{display:none}
 
+/* ministeriets sætning lige under toppen */
+.ansvar{background:var(--sort);color:#fff}
+.ansvar blockquote{font-size:clamp(2rem,1.1rem + 3.4vw,3.9rem);line-height:1.04;max-width:17em}
+.ansvar mark{background:none;color:var(--gul);padding:0}
+.ansvar .kilde,.ansvar .kilde a{color:#d8d8d2}
+.ansvar .maerke::before{background:var(--gul)}
+main>.ansvar,main>.ansvar+section{border-top:0}
 /* filmen i kortet: hvor sommerhusejerne bor. Starter kun, når man trykker */
 .filmknap{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px var(--m);background:var(--flade);color:var(--sort);border:0;border-radius:0;font:750 1.05rem/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}
 .filmknap[hidden]{display:none}
@@ -634,6 +641,12 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
 <g class="chip roed" transform="translate(1036 1836)"><rect x="0" y="-52" width="412" height="162" rx="5"/><text x="20" y="2" text-anchor="start" class="c1">Nu: 60 min.</text><text x="20" y="46" text-anchor="start" class="c2">15,4 km i bil til Kragenæs</text><text x="20" y="86" text-anchor="start" class="c2">og 10,2 km med færgen</text></g>
 </svg></div><button class="filmknap" type="button" data-film="film.svg?v=95fa9868" hidden><i></i><span>Se, hvor folk kommer fra</span></button></figure>
 </section>
+
+<section class="ansvar" id="ansvar"><div class="n-ind">
+<p class="maerke">Ministeriet skriver det selv</p>
+<blockquote>“Det er et <mark>kommunalt ansvar</mark> at sikre færgebetjeningen til danske øer.”</blockquote>
+<p class="kilde cit">Kilde: <a href="https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/faerger-og-oeer">Sundheds- og Kirkeministeriet, Færger og øer</a>, læst 26. december 2026</p>
+</div></section>
 
 <section class="bil" id="oeerne">
 <img class="bg" src="billeder/f-havn-900.webp" srcset="billeder/f-havn-900.webp 900w, billeder/f-havn-1800.webp 1800w" sizes="100vw" width="1800" height="1350" alt="Havnen på Askø en stille sommerdag med både ved broerne." loading="lazy" decoding="async">
