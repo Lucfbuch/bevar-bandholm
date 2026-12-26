@@ -33,6 +33,7 @@ main>.bil,main>.bil+section,main>.fk,main>.fk+section,main>.stoed,main>.stoed+se
 .helt-tx{display:contents}
 .helt-tx>*{margin-left:var(--m);margin-right:var(--m)}
 h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);line-height:.98;order:1;margin-top:28px;margin-bottom:22px}
+h1 span{display:block;text-wrap:balance}
 .helt-kort{order:2}
 .kortfelt{aspect-ratio:5/4;background:var(--hav);overflow:hidden;position:relative;--hav:#D3DDE1}
 .foernu{order:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
@@ -58,7 +59,7 @@ h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);line-height:.98;ord
 .kort .bag{stroke:#fff;stroke-width:30;stroke-dasharray:none}
 .kort .by circle{fill:#fff;stroke:var(--sort);stroke-width:8}
 .kort .sted{font-size:56px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:13px;stroke-linejoin:round}
-.kort .sted.paa{stroke:none;font-size:44px}
+.kort .sted.paa{stroke:none}
 .kort .chip{display:none}
 
 /* billedbånd: foto i fuld bredde med teksten oven på himlen */
@@ -149,7 +150,7 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
  .helt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(660px,calc(100svh - 112px))}
  .helt-tx{display:block;container-type:inline-size;align-self:center;padding:clamp(32px,3.4vw,52px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,52px) max(var(--m),calc((100vw - var(--b))/2))}
  .helt-tx>*{margin-left:0;margin-right:0}
- h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),11.6cqw);margin-top:0;max-width:10.5em}
+ h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.5cqw);margin-top:0;max-width:10.5em}
  .helt-kort{order:0;position:relative;min-height:100%}
  .kortfelt{position:absolute;inset:0;aspect-ratio:auto}
  .foernu{max-width:30em;margin-top:26px}
