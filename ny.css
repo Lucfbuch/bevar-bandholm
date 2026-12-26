@@ -210,6 +210,7 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
 .raekker img{width:100%}
 .raekker .vaek{opacity:.18;filter:grayscale(1)}
 .loefte{background:var(--flade);border-top:0!important}
+.ny main>section.loefte:first-of-type{padding-top:clamp(64px,7vw,96px);margin-top:clamp(16px,2vw,24px)}
 .loefte+section{border-top:0!important}
 .loefte blockquote{max-width:22em}
 .tal4{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:26px;max-width:560px}
