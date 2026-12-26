@@ -47,6 +47,7 @@
 <ul><li><a href="https://www.bevarbandholm.dk/kontakt/">Skriv til os</a></li><li><a href="kilder.html">Her kommer tallene fra</a></li><li><a href="https://www.bevarbandholm.dk/#Skrivunder">Skriv under</a></li></ul>
 </div></footer>
 <script>document.addEventListener('click',function(e){var m=document.querySelector('.n-menu');if(m&&m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)&&matchMedia('(min-width:901px) and (hover:hover)').matches){a.target='_blank';a.rel='noopener'}else if(a.host!==location.host)a.removeAttribute('target')},true);
 [].forEach.call(document.querySelectorAll('.n-del'),function(d){if(!navigator.share&&!navigator.clipboard)return;d.hidden=false;d.onclick=function(){var u=location.origin+location.pathname.replace(/[^/]*$/,'');if(navigator.share)navigator.share({title:'Bevar Bandholm',url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){d.textContent='Linket er kopieret';setTimeout(function(){d.textContent='Del siden'},3000)})}});</script>
 <script src="side.js" defer></script>
 </body></html>

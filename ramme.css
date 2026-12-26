@@ -86,3 +86,5 @@ body{background:#fff}
 @media print{.n-top{position:static}.n-knap,.n-menu,.n-cta{display:none}}
 
 #indhold{overflow-x:clip}
+
+@media(max-width:700px){.under .fk-skilt small{font-size:14px}}
