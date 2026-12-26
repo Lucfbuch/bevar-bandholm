@@ -142,7 +142,7 @@ h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);font-size:min(clamp
 .f-kort figcaption{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.94);padding:8px 14px;font-size:.9rem;line-height:1.3;color:#3d3d39}
 .kort .land{fill:#fff;stroke:#aebabf;stroke-width:3}.kort .lolland{font-size:40px;font-weight:650;letter-spacing:.14em;fill:#8a9499}.kort .oe{fill:var(--gul);stroke:var(--sort);stroke-width:5;stroke-linejoin:round}
 .kort .ny{fill:none;stroke:var(--roed);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}.kort .ny.soe{stroke-dasharray:2 30}
-.kort .gl{fill:none;stroke:var(--groen);stroke-width:15;stroke-linecap:round}
+.kort .gl{fill:none;stroke:var(--groen);stroke-width:15;stroke-linecap:round;stroke-dasharray:2 30}
 .kort .bag{stroke:#fff;stroke-width:29;stroke-dasharray:none}
 .kort .by circle{fill:#fff;stroke:var(--sort);stroke-width:8}
 .kort .sted{font-size:42px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:11px;stroke-linejoin:round}
@@ -247,6 +247,7 @@ blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--
  .f-legende{display:grid;gap:10px;padding:16px var(--m) 4px;font-size:1rem;line-height:1.35}
  .f-legende li{position:relative;padding-left:30px}
  .f-legende li::before{content:"";position:absolute;left:0;top:.42em;width:20px;height:6px;border-radius:3px;background:var(--groen)}
+ .f-legende .g::before{background:radial-gradient(circle at 3px 3px,var(--groen) 3px,transparent 3.4px) 0 0/8px 6px repeat-x;border-radius:0;width:22px}
  .f-legende .r::before{background:var(--roed)}
  .f-legende b{font-weight:850}.f-legende .g b{color:var(--groen)}.f-legende .r b{color:var(--roed)}
  .f-kort figcaption{position:static;padding:6px var(--m) 0;background:none}
