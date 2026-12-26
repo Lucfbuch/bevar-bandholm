@@ -442,6 +442,30 @@ h1 span{display:block;text-wrap:balance}
 .kort .sted.paa{stroke:none}
 .kort .chip{display:none}
 
+/* filmen i kortet: hvor sommerhusejerne bor. Starter kun, når man trykker */
+.filmknap{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px var(--m);background:var(--flade);color:var(--sort);border:0;border-radius:0;font:750 1.05rem/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}
+.filmknap[hidden]{display:none}
+.filmknap i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sort);position:relative}
+.filmknap i::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.filmknap.stop i::before{left:11px;top:11px;width:12px;height:12px;border:0;background:#fff}
+.filmknap:hover i{background:var(--roed)}
+.filmtx{position:absolute;left:0;right:0;top:0;min-height:84px;box-sizing:border-box;background:var(--sort);color:#fff;padding:12px 16px 15px;display:flex;flex-direction:column;justify-content:center;transform:translateY(-100%)}
+.filmtx p{margin:0;max-width:none}
+.filmtx .h{font-weight:750;font-stretch:92%;font-size:1.12rem;line-height:1.2}
+.filmtx .u{font-size:.875rem;line-height:1.3;color:#d8d8d2;margin-top:6px}
+.filmtx b{color:var(--gul);font-weight:850}
+.filmtx.skift p{animation:filmind .4s both}
+@keyframes filmind{from{opacity:0;transform:translateY(6px)}}
+.filmtx .gang{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gul);transform-origin:0 50%;transform:scaleX(0)}
+.kort .fl-land .dk{fill:#fff;stroke:#aebabf;stroke-width:calc(var(--u,1)*1px);stroke-linejoin:round}
+.kort .fl-land .udl{fill:#e6ebed}
+.kort .fl-veje path{fill:none;stroke:var(--sort);stroke-width:calc(var(--u,1)*var(--b)*var(--k,1)*.5px);stroke-linecap:round;stroke-linejoin:round}
+.kort .fl-prik circle{fill:var(--gul);stroke:var(--sort);stroke-width:calc(var(--u,1)*1.1px)}
+.kort .fl-navn text{font-size:15px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.kort .fl-navn circle{fill:#fff;stroke:var(--sort);stroke-width:2px}
+.kort .fl-navn .ring{fill:none;stroke:var(--groen);stroke-width:2.5px}
+.kort .fl-navn .ban.fremme circle:not(.ring){fill:var(--groen);stroke:#fff}
+
 /* billedbånd: foto i fuld bredde med teksten oven på himlen */
 .bil{padding:0;display:grid;color:#fff;position:relative;isolation:isolate}
 .bil>.bg,.bil>.paa{grid-area:1/1}
@@ -533,6 +557,11 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
  h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.5cqw);margin-top:0;max-width:10.5em}
  .helt-kort{order:0;position:relative;min-height:100%}
  .kortfelt{position:absolute;inset:0;aspect-ratio:auto}
+ .filmknap{position:absolute;right:20px;top:20px;width:auto;min-height:52px;padding:8px 20px 8px 9px;background:#fff;border-radius:3px}
+ .filmtx{padding:14px 24px 18px}
+ .filmtx .h{font-size:1.45rem}
+ .filmtx .u{font-size:.95rem}
+ .kort .fl-navn text{font-size:17px}
  .foernu{max-width:30em;margin-top:26px}
  .hvem{margin-bottom:0}
  .helt .n-knap,.helt .n-maal{flex:0 1 auto}
@@ -603,7 +632,7 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
 <text x="1560" y="1990" text-anchor="middle" class="lolland">LOLLAND</text>
 <g class="chip groen" transform="translate(2005 1640)"><rect x="0" y="-52" width="322" height="122" rx="5"/><text x="20" y="2" text-anchor="start" class="c1">Før: 30 min.</text><text x="20" y="46" text-anchor="start" class="c2">5,9 km med færgen</text></g>
 <g class="chip roed" transform="translate(1036 1836)"><rect x="0" y="-52" width="412" height="162" rx="5"/><text x="20" y="2" text-anchor="start" class="c1">Nu: 60 min.</text><text x="20" y="46" text-anchor="start" class="c2">15,4 km i bil til Kragenæs</text><text x="20" y="86" text-anchor="start" class="c2">og 10,2 km med færgen</text></g>
-</svg></div></figure>
+</svg></div><button class="filmknap" type="button" data-film="film.svg?v=95fa9868" hidden><i></i><span>Se, hvor folk kommer fra</span></button></figure>
 </section>
 
 <section class="bil" id="oeerne">
@@ -761,4 +790,111 @@ if('IntersectionObserver'in window&&b[0].animate&&!matchMedia('(prefers-reduced-
   ['.fk-s2','.fk-s3'].forEach(function(q,n){[].slice.call(st.querySelectorAll(q+' .fk-vaek')).forEach(function(e,i){
    e.animate([{opacity:1,transform:'none'},{opacity:1,transform:'none',offset:.15},{opacity:0,transform:'translateX(130%)'}],{duration:1000,delay:500+n*900+i*170,easing:'cubic-bezier(.5,0,.8,.6)',fill:'backwards'})})})
  },{threshold:.35});io.observe(st)}
-})();}catch(e){}</script></body></html>
+})();}catch(e){}</script><script>// Filmen i forsidens kort. Starter kun, når man trykker. Kortdata hentes først ved tryk.
+(function(){
+var felt=document.querySelector('.helt .kortfelt'),svg=felt&&felt.querySelector('svg.kort'),knap=document.querySelector('.filmknap');
+if(!svg||!knap)return;
+var VB0=svg.getAttribute('viewBox'),R0=VB0.split(' ').map(Number),R1,T=25,SLUT=24.1,t=0,id=0,sidst=0,klar=0,net=[],prik=[],mk=[],fl=[],lok=[],land,tx,hov,und,gang,ring,ban,nuTx=-2,h0=0,bw=0,skj=0,
+ lbl=knap.querySelector('span'),NAVN=lbl.textContent,rolig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TEKST=[
+ [.5,7.8,'Vi har plottet ind, hvor sommerhusejerne på Askø og Lilleø bor.','Hver prik er sommerhusejere. Mange ligger oven i hinanden, og ni i Jylland og på Fyn er uden for kortet.'],
+ [7.8,13.8,'Som det kan ses, kommer <b>96&nbsp;%</b> fra Maribo-siden.','Eller bor på øerne. Bevar Bandholms opgørelse ud fra 263 ejeres postnumre, ikke en trafiktælling.'],
+ [13.8,18.2,'Vejene samles ved Maribo og ender i <b>Bandholm.</b>','Herfra sejlede færgen i 143 år.'],
+ [18.2,SLUT,'Alligevel flyttede kommunen færgen <b>15&nbsp;km væk,</b> til Kragenæs.','Nu tager turen 60 minutter i stedet for 30.']];
+function mel(x,a,b){return x<=a?0:x>=b?1:(x-a)/(b-a)}
+function blid(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function pop(x){return x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)}
+// kameraet: midtpunkt og kortenheder pr. skærmpunkt, så udsnittet R fylder feltet S
+function kam(R,S,w,h){var u=Math.max(R[2]/S[2],R[3]/S[3]);return[R[0]+R[2]/2+(w/2-S[0]-S[2]/2)*u,R[1]+R[3]/2+(h/2-S[1]-S[3]/2)*u,u]}
+function bland(a,b,e){if(Math.abs(a[2]-b[2])<1e-6)return[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]];
+ var u=a[2]*Math.pow(b[2]/a[2],e),k=(u-b[2])/(a[2]-b[2]);return[b[0]+(a[0]-b[0])*k,b[1]+(a[1]-b[1])*k,u]}
+function vis(el,o){el.style.opacity=o;el.style.visibility=o<=.001?'hidden':'visible'}
+function byg(doc){
+ var rod=doc.documentElement;R1=rod.getAttribute('data-ud').split(' ').map(Number);
+ var g=function(k){return document.importNode(rod.querySelector('.'+k),true)};
+ var a=g('fl-land'),b=g('fl-veje'),c=g('fl-prik'),d=g('fl-navn');
+ land=svg.querySelector('.land');svg.insertBefore(a,land);svg.appendChild(b);svg.appendChild(c);svg.appendChild(d);
+ fl=[a,b,c,d];fl.forEach(function(x){vis(x,0)});
+ net=[].map.call(b.querySelectorAll('path'),function(p){p.style.strokeDasharray='1 1';return[p,+p.getAttribute('data-a'),+p.getAttribute('data-z')]});
+ prik=[].slice.call(c.querySelectorAll('circle'));
+ mk=[].map.call(d.querySelectorAll('.mk'),function(m){return[m,m.getAttribute('data-p'),+m.getAttribute('data-t')]});
+ ban=d.querySelector('.ban');ring=d.querySelector('.ring');
+ lok=[].slice.call(svg.querySelectorAll('.ny,.gl,.by,.sted,.lolland'));
+ tx=document.createElement('div');tx.className='filmtx';tx.setAttribute('aria-live','polite');
+ hov=document.createElement('p');hov.className='h';und=document.createElement('p');und.className='u';gang=document.createElement('i');gang.className='gang';
+ tx.appendChild(hov);tx.appendChild(und);tx.appendChild(gang);felt.appendChild(tx);
+ klar=1}
+// tekstfeltet får den højde, den længste tekst kræver i den aktuelle bredde
+function maalfelt(w){if(w==bw)return;bw=w;var a=hov.innerHTML,b=und.textContent,m=0;tx.style.height='auto';
+ TEKST.forEach(function(x){hov.innerHTML=x[2];und.textContent=x[3];m=Math.max(m,tx.offsetHeight)});
+ hov.innerHTML=a;und.textContent=b;tx.style.height=m+'px'}
+function hvil(){
+ if(h0&&felt.style.height){var gl=felt.offsetHeight;felt.style.height='';felt.style.aspectRatio='';var dh=felt.offsetHeight-gl;if(dh&&felt.getBoundingClientRect().top<-60)scrollBy(0,dh)}
+ h0=0;felt.style.height='';felt.style.aspectRatio='';felt.classList.remove('spiller');document.documentElement.style.overflowAnchor='';
+ svg.setAttribute('viewBox',VB0);svg.style.removeProperty('--u');
+ fl.forEach(function(x){vis(x,0)});lok.forEach(function(x){x.style.opacity='';x.style.visibility=''});if(land)land.style.strokeOpacity='';
+ if(tx){tx.style.transform='';tx.classList.remove('skift')}nuTx=-2;knap.style.transform='';
+ knap.classList.remove('stop');lbl.textContent=t>=T?'Se filmen igen':NAVN}
+function tegn(){
+ if(!(t>0&&t<T))return hvil();
+ var w=felt.clientWidth,fri=getComputedStyle(felt).position!='absolute';maalfelt(w);var B=tx.offsetHeight;
+ felt.classList.add('spiller');knap.classList.add('stop');document.documentElement.style.overflowAnchor='none';lbl.textContent='Stop filmen';
+ // på telefon vokser kortet, mens filmen kører, så hele Sjælland kan være der
+ if(fri){if(!h0)h0=felt.clientHeight;
+  var h1=Math.max(h0,Math.round(Math.min(w*1.5,innerHeight*.8))),e=blid(mel(t,.2,1.3))*(1-blid(mel(t,SLUT,T-.1)));
+  var gl=felt.offsetHeight;felt.style.aspectRatio='auto';felt.style.height=(h0+(h1-h0)*e)+'px';
+  var dh=felt.offsetHeight-gl;if(dh&&felt.getBoundingClientRect().top<-60)scrollBy(0,dh)}
+ var h=felt.clientHeight,hel=[0,0,w,h],
+  K0=kam(R0,hel,w,h),K1=kam(R1,[12,B+10,w-24-(fri?0:190),Math.max(80,h-B-22-skj)],w,h),K2=kam(R0,[0,B,w,Math.max(80,h-B-skj)],w,h),
+  c=t<12?bland(K0,K1,blid(mel(t,.4,3.4))):t<22?bland(K1,K2,blid(mel(t,18.2,21.2))):bland(K2,K0,blid(mel(t,SLUT,T-.1))),u=c[2];
+ svg.setAttribute('viewBox',(c[0]-w*u/2).toFixed(1)+' '+(c[1]-h*u/2).toFixed(1)+' '+(w*u).toFixed(1)+' '+(h*u).toFixed(1));
+ svg.style.setProperty('--u',u.toFixed(3));svg.style.setProperty('--k',w<560?.8:1);
+ // tekstfeltet glider ned fra oven og væk igen til sidst
+ var ind=blid(mel(t,.15,.6))*(1-blid(mel(t,SLUT,SLUT+.4)));tx.style.transform='translateY('+(-100*(1-ind)).toFixed(1)+'%)';
+ knap.style.transform=fri?'':'translateY('+((B-8)*ind).toFixed(1)+'px)';
+ gang.style.transform='scaleX('+(t/SLUT>1?1:t/SLUT).toFixed(4)+')';
+ // det store land toner ind, så snart der zoomes ud, og følger zoomet, så det nære korts kant aldrig ses
+ var stor=mel(u,K0[2]*1.12,K0[2]*1.7),naer=t<12?1-mel(t,.5,1.4):mel(t,19.9,21);
+ vis(fl[0],stor);land.style.strokeOpacity=1-stor;lok.forEach(function(x){vis(x,naer)});
+ var pr=mel(t,.6,1.9)*(1-mel(t,18.2,19.1));vis(fl[2],pr);vis(fl[3],pr);vis(fl[1],1-mel(t,20.4,21.2));
+ // prikkerne drysser ind
+ var n=prik.length,R=(w<560?3.2:4.4)*u;
+ for(var i=0;i<n;i++)prik[i].setAttribute('r',(R*pop(mel(t,3.6+3.2*i/n,3.6+3.2*i/n+.45))).toFixed(1));
+ // vejene løber ind mod Bandholm
+ var v=mel(t,9,13.6);
+ net.forEach(function(q){var p=mel(v,q[1],q[2]);q[0].style.visibility=p<=0?'hidden':'visible';q[0].style.strokeDashoffset=(1-p).toFixed(4)});
+ mk.forEach(function(m){m[0].setAttribute('transform','translate('+m[1]+') scale('+u.toFixed(3)+')');m[0].style.opacity=mel(t,m[2],m[2]+.5)});
+ var a=mel(t,13.6,17.2),f=(a*3)%1,paa=a>0&&a<1;ring.setAttribute('r',(5.5+(paa?f*16:0)).toFixed(1));ring.style.opacity=paa?1-f:0;
+ ban.classList.toggle('fremme',t>=13.6);
+ // teksten
+ var k=-1;TEKST.forEach(function(x,i){if(t>=x[0]&&t<x[1])k=i});
+ if(k!=nuTx){nuTx=k;if(k>=0){hov.innerHTML=TEKST[k][2];und.textContent=TEKST[k][3];tx.classList.remove('skift');void tx.offsetWidth;tx.classList.add('skift')}}}
+function ryk(nu){var dt=Math.min(.1,(nu-sidst)/1000);sidst=nu;t+=dt;if(t>=T){t=T;id=0;tegn();return}tegn();id=requestAnimationFrame(ryk)}
+function stop(){cancelAnimationFrame(id);id=0}
+function koer(){sidst=performance.now();id=requestAnimationFrame(ryk)}
+// på computer kan bunden af kortet ligge under skærmens kant. Den del regnes fra, så hele det store kort kan ses
+function synlig(top){var r=felt.getBoundingClientRect();skj=getComputedStyle(felt).position!='absolute'?0:Math.max(0,Math.min(r.height*.4,(top==null?r.top:top)+r.height-innerHeight))}
+function start(){stop();
+ // kortet rulles på plads lige under menuen, hvis det ikke kan ses helt
+ var r=felt.getBoundingClientRect(),fri=getComputedStyle(felt).position!='absolute',hs=fri?Math.max(r.height,Math.min(r.width*1.5,innerHeight*.8)):0,
+  rul=r.top<60||(fri?r.top+hs>innerHeight-8:r.top>innerHeight*.4);
+ synlig(rul?70:null);
+ if(rul)scrollTo({top:Math.max(0,scrollY+r.top-70),behavior:rolig?'auto':'smooth'});
+ if(rolig){t=17.4;tegn();return}
+ t=.001;tegn();koer()}
+knap.hidden=false;
+knap.addEventListener('click',function(){
+ if(klar&&t>0&&t<T){
+  // stop: spring til slutningen, så kortet falder roligt tilbage på plads
+  if(rolig||!id){stop();t=0;tegn();return}
+  if(t<SLUT)t=SLUT;return}
+ if(klar)return start();
+ knap.disabled=true;
+ fetch(knap.getAttribute('data-film')).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){byg(new DOMParser().parseFromString(x,'image/svg+xml'));knap.disabled=false;start()}).catch(function(){knap.disabled=false;lbl.textContent='Kortet kunne ikke hentes. Prøv igen'})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0].isIntersecting&&klar&&id&&t<SLUT)t=SLUT}).observe(felt);
+addEventListener('resize',function(){if(klar&&!id)tegn()});
+document.addEventListener('visibilitychange',function(){if(!klar||rolig||!(t>0&&t<T))return;if(document.hidden)stop();else if(!id)koer()});
+// til afprøvning: spring til et bestemt sekund
+window.__film={til:function(x){stop();synlig();t=x;tegn()},hent:function(){return klar?Promise.resolve():fetch(knap.getAttribute('data-film')).then(function(r){return r.text()}).then(function(x){byg(new DOMParser().parseFromString(x,'image/svg+xml'))})},T:T};
+})();
+</script></body></html>

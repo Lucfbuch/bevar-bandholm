@@ -62,6 +62,30 @@ h1 span{display:block;text-wrap:balance}
 .kort .sted.paa{stroke:none}
 .kort .chip{display:none}
 
+/* filmen i kortet: hvor sommerhusejerne bor. Starter kun, når man trykker */
+.filmknap{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px var(--m);background:var(--flade);color:var(--sort);border:0;border-radius:0;font:750 1.05rem/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}
+.filmknap[hidden]{display:none}
+.filmknap i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sort);position:relative}
+.filmknap i::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.filmknap.stop i::before{left:11px;top:11px;width:12px;height:12px;border:0;background:#fff}
+.filmknap:hover i{background:var(--roed)}
+.filmtx{position:absolute;left:0;right:0;top:0;min-height:84px;box-sizing:border-box;background:var(--sort);color:#fff;padding:12px 16px 15px;display:flex;flex-direction:column;justify-content:center;transform:translateY(-100%)}
+.filmtx p{margin:0;max-width:none}
+.filmtx .h{font-weight:750;font-stretch:92%;font-size:1.12rem;line-height:1.2}
+.filmtx .u{font-size:.875rem;line-height:1.3;color:#d8d8d2;margin-top:6px}
+.filmtx b{color:var(--gul);font-weight:850}
+.filmtx.skift p{animation:filmind .4s both}
+@keyframes filmind{from{opacity:0;transform:translateY(6px)}}
+.filmtx .gang{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gul);transform-origin:0 50%;transform:scaleX(0)}
+.kort .fl-land .dk{fill:#fff;stroke:#aebabf;stroke-width:calc(var(--u,1)*1px);stroke-linejoin:round}
+.kort .fl-land .udl{fill:#e6ebed}
+.kort .fl-veje path{fill:none;stroke:var(--sort);stroke-width:calc(var(--u,1)*var(--b)*var(--k,1)*.5px);stroke-linecap:round;stroke-linejoin:round}
+.kort .fl-prik circle{fill:var(--gul);stroke:var(--sort);stroke-width:calc(var(--u,1)*1.1px)}
+.kort .fl-navn text{font-size:15px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.kort .fl-navn circle{fill:#fff;stroke:var(--sort);stroke-width:2px}
+.kort .fl-navn .ring{fill:none;stroke:var(--groen);stroke-width:2.5px}
+.kort .fl-navn .ban.fremme circle:not(.ring){fill:var(--groen);stroke:#fff}
+
 /* billedbånd: foto i fuld bredde med teksten oven på himlen */
 .bil{padding:0;display:grid;color:#fff;position:relative;isolation:isolate}
 .bil>.bg,.bil>.paa{grid-area:1/1}
@@ -153,6 +177,11 @@ section.fk{padding:clamp(64px,7vw,96px) var(--m)}
  h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.5cqw);margin-top:0;max-width:10.5em}
  .helt-kort{order:0;position:relative;min-height:100%}
  .kortfelt{position:absolute;inset:0;aspect-ratio:auto}
+ .filmknap{position:absolute;right:20px;top:20px;width:auto;min-height:52px;padding:8px 20px 8px 9px;background:#fff;border-radius:3px}
+ .filmtx{padding:14px 24px 18px}
+ .filmtx .h{font-size:1.45rem}
+ .filmtx .u{font-size:.95rem}
+ .kort .fl-navn text{font-size:17px}
  .foernu{max-width:30em;margin-top:26px}
  .hvem{margin-bottom:0}
  .helt .n-knap,.helt .n-maal{flex:0 1 auto}
