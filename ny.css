@@ -89,7 +89,7 @@ main>.ansvar,main>.ansvar+section{border-top:0}
 .mod li+li{margin-top:8px}
 .mod i{display:block;height:clamp(34px,3.4vw,46px);background:var(--gul)}
 .mod .mod-a i{background:var(--sort)}
-.mod .mod-a i.opl{background:none;border:3px dashed var(--sort);display:flex;align-items:center;padding-left:10px;font-style:normal;font-size:1rem;line-height:1}
+.mod .mod-a i.opl{background:none;border:3px dashed var(--sort)}
 .mod li b{font-size:1.35rem;font-weight:800;text-align:right}
 
 #underskud .tekst+.tekst,#tilskud .b .tekst+.tekst{margin-top:14px}
