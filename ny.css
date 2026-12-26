@@ -92,6 +92,8 @@ main>.ansvar,main>.ansvar+section{border-top:0}
 .mod .mod-a i.opl{background:none;border:3px dashed var(--sort);display:flex;align-items:center;padding-left:10px;font-style:normal;font-size:1rem;line-height:1}
 .mod li b{font-size:1.35rem;font-weight:800;text-align:right}
 
+#underskud .tekst+.tekst,#tilskud .b .tekst+.tekst{margin-top:14px}
+
 /* filmen i kortet: hvor sommerhusejerne bor. Starter kun, når man trykker */
 .filmknap{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px var(--m);background:var(--flade);color:var(--sort);border:0;border-radius:0;font:750 1.05rem/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}
 .filmknap[hidden]{display:none}
