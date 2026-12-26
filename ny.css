@@ -300,6 +300,7 @@ blockquote.lille{font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);line-height:1.15;m
 .straek .foer1 i{background:radial-gradient(circle at 5px 50%,var(--groen) 4.5px,transparent 5px) 0 0/14px 100%}
 .straek .nu1 i.v{background:linear-gradient(var(--roed),var(--roed)) 0 50%/100% 10px no-repeat}
 .straek .nu1 i.s{background:radial-gradient(circle at 5px 50%,var(--roed) 4.5px,transparent 5px) 0 0/14px 100%}
+.straek .bane i.s,.straek .foer1 i{background-repeat:round no-repeat}
 .straek small{display:block;font-size:1rem;line-height:1.35;color:var(--svag);margin-top:8px}
 h2.stort{font-size:clamp(2.6rem,1.4rem + 5vw,5rem);max-width:10em}
 .oestk{background:var(--sort);color:#fff;border-top:0!important}
