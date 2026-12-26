@@ -108,160 +108,469 @@ body{background:#fff}
 #indhold{overflow-x:clip}
 
 @media(max-width:700px){.under .fk-skilt small{font-size:14px}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font:400 1.125rem/1.5 Archivo,Arial,sans-serif;color:var(--sort)}
-h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+.fk-mere .led{max-width:46em}
+.fk{--gul:#FFD100;--sort:#141414;--hvid:#fff;--roed:#D9120B;--km:#fff;--ud:#fff;--mat:#B9B7AE;
+ --plot:clamp(270px,calc(100svh - 84px - 393px),440px);--band:0px;--akse:36px;--stolpe:8px;
+ background:var(--sort);color:var(--hvid);font-family:Archivo,"Arial Narrow",Arial,sans-serif;padding:26px var(--m) clamp(56px,7vw,100px);line-height:1.35;font-size:16px;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.fk *,.fk *::before,.fk *::after{box-sizing:border-box}
+.fk-ind{max-width:1180px;margin:0 auto;container-type:inline-size}
+.fk-scene{position:relative}
+.fk-hoved{width:76.5%;padding-bottom:10px}
+.fk h2{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(34px,5.65cqw,66.5px);line-height:1.02;letter-spacing:-.008em;word-spacing:.06em}
+.fk h2>span{display:block;white-space:nowrap}
+.fk h2{isolation:isolate}
+.fk h2 em{font-style:normal;position:relative;padding:0 .12em;margin-left:.02em}
+.fk h2 em::before{content:"";position:absolute;inset:.09em 0 .05em;background:var(--roed);z-index:-1}
+.fk-under{margin:6px 0 0;text-wrap:balance;font-size:18px;font-weight:500;max-width:46em}
+/* skiltet og stolpen */
+.fk-skilt{position:absolute;top:0;right:0;left:calc(var(--px) - var(--stolpe)/2);background:var(--hvid);color:var(--sort);padding:10px 12px 11px 16px;z-index:4}
+.fk-skilt b{display:block;font-weight:900;font-stretch:68%;font-size:clamp(28px,3.7cqw,43.6px);line-height:.96;letter-spacing:-.008em;word-spacing:.06em}
+.fk-skilt b span{display:block}
+.fk-skilt small{display:block;margin-top:9px;font-size:15px;line-height:1.22;font-weight:650;font-stretch:88%}
+.fk-stolpe{position:absolute;top:0;bottom:var(--akse);left:calc(var(--px) - var(--stolpe)/2);width:var(--stolpe);background:var(--hvid);z-index:2}
+/* feltet */
+.fk-felt{height:calc(var(--plot) + var(--akse));position:relative;touch-action:pan-y;cursor:crosshair;outline:0;-webkit-tap-highlight-color:transparent}
+.fk-plot{position:absolute;left:0;right:0;bottom:var(--akse);height:var(--plot);border-bottom:0}
+.fk-aflaes{position:absolute;left:0;top:0;width:76%;z-index:5;pointer-events:none;font-size:18px;line-height:1.3}
+.fk-aflaes strong{font-weight:800;font-stretch:88%}
+.fk-aflaes .fk-svag{color:var(--mat);font-weight:500;margin-left:6px}
+.fk-aflaes .fk-aar{display:inline-block;background:var(--gul);color:var(--sort);font-weight:900;font-stretch:80%;padding:0 7px;margin-right:9px}
+.fk-aflaes i{font-style:normal;white-space:nowrap;font-weight:700;font-stretch:88%;margin-left:16px}
+.fk-aflaes i::before{content:"";display:inline-block;width:16px;height:4px;vertical-align:.24em;margin-right:6px;background:var(--c)}
+.fk-b,.fk-tom{position:absolute;bottom:0;width:var(--bw);left:var(--x)}
+.fk-b{height:var(--h);background:var(--gul);transition:background-color .25s;transform-origin:50% 100%}
+.fk-b::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gul)}
+.fk-tom{bottom:var(--h);height:calc(var(--h23) - var(--h));background:#322D14;transition:opacity .2s}
+.fk-b.fk-26{background:repeating-linear-gradient(135deg,var(--gul) 0 7px,#8D7509 7px 11px)}
+.fk-b.fk-plan{background:var(--roed)}
+.fk-b.fk-plan::before{display:none}
+.fk-v{position:absolute;bottom:calc(var(--h) + 3px);left:var(--c);transform:translateX(-50%);font-weight:900;font-stretch:72%;font-size:36px;line-height:.95;letter-spacing:-.01em;white-space:nowrap;z-index:3;transition:opacity .2s}
+.fk-v.fk-lille{font-size:21px}
+.fk-v.fk-v26{left:var(--x);transform:none}
+.fk:has(#fk-p:checked) .fk-v26{opacity:0}
+.fk-a{position:absolute;bottom:0;left:var(--c);transform:translateX(-50%);height:var(--akse);line-height:32px;font-size:15px;font-weight:700;font-stretch:88%;white-space:nowrap}
+.fk-ap{left:auto;right:0;transform:none;}
+.fk-a.fk-valgt{background:var(--gul);color:var(--sort);padding:0 7px;height:23px;line-height:23px;bottom:auto;top:calc(100% - var(--akse) + 4px);z-index:5;font-weight:900}
+/* kurver */
+.fk-k{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:3;pointer-events:none;transition:opacity .18s}
+.fk-k svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fk-k path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.fk-k .fk-kant{stroke:var(--sort);stroke-width:10}
+.fk-k .fk-linje{stroke:var(--c);stroke-width:5}
+.fk-k .fk-linje.fk-tynd{stroke-width:2.5}
+.fk-k .fk-kant.fk-tynd{stroke-width:6.5}
+.fk-k .fk-linje.fk-prik{stroke-dasharray:4 5;stroke-width:3.5}
+.fk-k .fk-kant.fk-prik{stroke-width:7}
+.fk-pt{position:absolute;left:var(--x);bottom:var(--y);width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--sort)}
+.fk-pt.fk-hul{background:var(--sort);border:3px solid var(--c)}
+.fk-ende,.fk-foer,.fk-corona{position:absolute;left:var(--x);bottom:var(--y);color:var(--c);font-weight:900;font-stretch:76%;font-size:25px;line-height:1;white-space:nowrap;text-shadow:0 0 3px var(--sort),0 0 3px var(--sort),0 0 3px var(--sort),0 0 3px var(--sort)}
+.fk-ende{transform:translate(17px,50%)}
+.fk-ende em{font-style:normal;font-size:17px;font-weight:750;font-stretch:84%}
+.fk-foer{transform:translate(-100%,0);margin:0 0 9px 8px;font-size:22px;display:none}
+.fk-corona{transform:translate(-50%,0);margin-bottom:10px;font-size:15px;font-weight:750;font-stretch:84%}
+.fk-corona .fk-kort{display:none}
+.fk-p{--c:var(--hvid)}
+.fk-m{--c:var(--km)}
+.fk-u{--c:var(--ud)}
+.fk:has(#fk-p:checked) .fk-k.fk-p,.fk:has(#fk-m:checked) .fk-k.fk-m,.fk:has(#fk-u:checked) .fk-k.fk-u{opacity:1;visibility:visible}
+.fk:has(.fk-valg input:checked) .fk-b:not(.fk-plan):not(.fk-lys){background:#A98A00}
+.fk:has(.fk-valg input:checked) .fk-tom,.fk:has(.fk-valg input:checked) .fk-skjul{opacity:0}
+/* kun een kurve: vis ogsaa det tal, den skal maales mod */
+.fk:has(#fk-p:checked):not(:has(#fk-m:checked)):not(:has(#fk-u:checked)) .fk-p .fk-foer,
+.fk:has(#fk-m:checked):not(:has(#fk-p:checked)):not(:has(#fk-u:checked)) .fk-m .fk-foer,
+.fk:has(#fk-u:checked):not(:has(#fk-p:checked)):not(:has(#fk-m:checked)) .fk-u .fk-foer{display:block}
+.fk:has(.fk-valg input:checked) .fk-b.fk-26:not(.fk-plan):not(.fk-lys){background:repeating-linear-gradient(135deg,#A98A00 0 7px,#5E4E08 7px 11px)}
+/* flere kurver: peg paa en kontakt, og de andre traeder tilbage */
+@media (hover:hover){
+.fk:has(.fk-valg .fk-p:hover #fk-p:checked) .fk-k:not(.fk-p),
+.fk:has(.fk-valg .fk-m:hover #fk-m:checked) .fk-k:not(.fk-m),
+.fk:has(.fk-valg .fk-u:hover #fk-u:checked) .fk-k:not(.fk-u){opacity:.22}}
+/* aflaesning */
+.fk-har .fk-b:not(.fk-lys):not(.fk-plan){background:#8D7509}
+.fk-har .fk-b.fk-plan:not(.fk-lys){opacity:.6}
+.fk-har .fk-b.fk-26:not(.fk-lys)::before,.fk-har .fk-b:not(.fk-lys):not(.fk-plan)::before{background:#8D7509}
+.fk:has(.fk-valg input:checked) .fk-har .fk-b:not(.fk-lys):not(.fk-plan)::before{background:#8D7509}
+.fk-felt.fk-tast:focus .fk-plot{outline:2px solid var(--hvid);outline-offset:6px}
+@media (min-width:700px){.fk-har .fk-corona{visibility:hidden}}
+/* note og kontakter */
+.fk-note{max-width:none;display:flex;gap:.5em;margin:0 0 9px;font-size:14px;line-height:1.35;color:var(--mat)}
+.fk-note>span:first-child{display:none}
+.fk:has(.fk-valg input:checked) .fk-note>span:first-child{display:block;color:var(--hvid)}
+.fk:has(.fk-valg input:checked) .fk-skygge{display:none}
+.fk-valg{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:16px}
+.fk-valg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fk-valg>div{min-width:0}
+.fk-knap{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:3px solid var(--hvid);cursor:pointer;font-weight:800;font-stretch:88%;font-size:18px;position:relative;user-select:none;transition:background-color .15s,color .15s}
+.fk-knap input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fk-kon{flex:none;width:44px;height:24px;background:#55534B;position:relative;transition:background-color .15s}
+.fk-kon::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:var(--hvid);transition:transform .18s}
+.fk-knap:hover{background:#2A2A28}
+.fk-knap:has(input:checked){background:var(--c);border-color:var(--c);color:var(--sort)}
+.fk-knap:has(input:checked) .fk-kon{background:var(--sort)}
+.fk-knap:has(input:checked) .fk-kon::after{transform:translateX(20px)}
+.fk-knap:has(input:focus-visible){outline:3px solid var(--gul);outline-offset:3px}
+.fk-kort{display:none}
+.fk-svar{margin:7px 0 0;font-size:15px;line-height:1.3;visibility:hidden;min-height:64px;max-width:none;color:#E4E2DA}
+.fk-svar b{display:block;font-size:19px;font-weight:900;font-stretch:80%;text-wrap:balance;line-height:1.2;color:var(--hvid);margin-bottom:2px}
+.fk-valg>div:has(input:checked) .fk-svar{visibility:visible}
+/* tabel og kilde */
+.fk-bund{margin-top:18px;font-size:14px;color:var(--mat)}
+.fk-bund summary{color:var(--hvid);font-weight:700;font-size:16px;min-height:44px;line-height:44px;cursor:pointer;width:max-content;text-decoration:underline;text-underline-offset:4px}
+.fk-bund summary:focus-visible{outline:3px solid var(--gul)}
+.fk-bund p{margin:4px 0 0;max-width:62em}
+.fk p{text-wrap:pretty}
+.fk-mere .toptekst{gap:20px clamp(32px,6vw,88px);margin-top:30px}
+.fk-mere .kilde{color:var(--mat)}
+.fk-mere{max-width:1180px;margin:0 auto}
+.fk-bund table{border-collapse:collapse;color:var(--hvid);font-size:15px;width:100%;max-width:760px;margin:4px 0 16px}
+.fk-bund th,.fk-bund td{text-align:right;padding:5px 0 5px 8px;border-bottom:1px solid #3A3A36;font-weight:500}
+.fk-bund th{font-weight:800;font-stretch:80%;vertical-align:bottom}
+.fk-bund th:first-child{text-align:left;padding-left:0}
+/* bevaegelse: kurven loeber frem til stolpen, holder et oejeblik og fortsaetter */
+@media (prefers-reduced-motion:no-preference){
+@keyframes fk-frem{0%{clip-path:inset(-30% 101% -10% -5%)}52%{clip-path:inset(-30% var(--stop) -10% -5%)}66%{clip-path:inset(-30% var(--stop) -10% -5%)}100%{clip-path:inset(-30% -5% -10% -5%)}}
+@keyframes fk-ind{from{opacity:0}to{opacity:1}}
+.fk:has(#fk-p:checked) .fk-p .fk-vej,.fk:has(#fk-m:checked) .fk-m .fk-vej,.fk:has(#fk-u:checked) .fk-u .fk-vej{animation:fk-frem 1.15s cubic-bezier(.45,0,.3,1) both;animation-timing-function:ease-in-out}
+.fk:has(#fk-p:checked) .fk-p .fk-ende,.fk:has(#fk-m:checked) .fk-m .fk-ende,.fk:has(#fk-u:checked) .fk-u .fk-ende{animation:fk-ind .2s 1.05s both}
+}
+@media (prefers-reduced-motion:reduce){.fk *,.fk *::before,.fk *::after{transition:none!important;animation:none!important}}
+.fk-vej{position:absolute;inset:0}
+@container (max-width:1000px){
+ .fk-under{font-size:17px}
+ .fk-hoved{min-height:0;padding-bottom:16px}
+ .fk-skilt{padding:9px 6px 10px 12px}.fk-skilt b{font-size:3.75cqw}.fk-skilt small{font-size:13px;font-stretch:76%}
+ .fk-ende{font-size:18px;transform:translate(13px,50%)}
+ .fk-corona .fk-lang{display:none}.fk-corona .fk-kort{display:inline}
+.fk-ende em{font-size:14px;font-stretch:62%}
+ .fk-v{font-size:30px}
+ .fk-svar{min-height:84px}
+ .fk-aflaes{font-size:16px}.fk-aflaes i{margin-left:10px}
+ .fk-note{max-width:none;display:flex;flex-direction:column-reverse;gap:2px}.fk-note>span:last-child{margin-left:0}
+ .fk-note>span:first-child{display:none}
+ .fk:has(.fk-valg input:checked) .fk-note>span:first-child{display:block}
+}
+.fk .fk-felt:focus-visible{outline:0;box-shadow:none}
+/* illustrationen: hver faerge er en afgang */
+.fk{padding-top:clamp(36px,4vw,56px)}
+.fk-ill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 4%;align-items:center}
+.fk-ill h2{font-size:clamp(44px,8.4cqw,99px);line-height:.96}
+.fk-ill h2>span{display:block}
+.fk-ill .fk-nu{margin-top:.22em}
+.fk-ill .fk-under{font-size:19px;margin-top:22px;max-width:24em}
+.fk-stakke{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 7%;--fh:min(50px,calc((100svh - 84px - 200px)/9 - 5px))}
+.fk-stakke li{display:block;border:0;padding:0;margin:0}
+.fk-stak{display:grid;gap:5px;justify-items:center;border-bottom:6px solid #fff;padding-bottom:7px}
+.fk-plads{position:relative;display:block;height:var(--fh);aspect-ratio:176/76}
+.fk-fg{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--gul)}
+.fk-tomf{color:#6B6A61}
+.fk-her,.fk-vaek{position:absolute;inset:0;display:block}
+.fk-vaek{opacity:0}
+.fk-s3 .fk-her .fk-fg{color:var(--roed)}
+.fk-stakke p{margin:10px 0 0;text-align:center;max-width:none;line-height:1}
+.fk-stakke b{display:block;font-weight:900;font-stretch:72%;font-size:clamp(52px,7cqw,84px);line-height:.92;letter-spacing:-.01em}
+.fk-stakke p span{display:block;font-weight:750;font-stretch:88%;font-size:19px;margin-top:5px}
+.fk-s3 b{display:inline-block;background:var(--roed);padding:0 .16em;margin:0}
+.fk-graf{margin-top:clamp(72px,8vw,120px)}
+.fk-hoved h3{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(34px,5.1cqw,60px);line-height:1.02;letter-spacing:-.008em;word-spacing:.05em}
+.fk-hoved h3 span{white-space:nowrap}
+@media (max-width:760px){.fk-ill{grid-template-columns:minmax(0,1fr);gap:30px}.fk-ill h2{font-size:min(14.2cqw,76px)}.fk-ill h2>span{display:inline;white-space:nowrap}.fk-ill .fk-nu{margin:0}.fk-ill .fk-under{font-size:17px;margin-top:14px}.fk-stakke{gap:0 4%;--fh:auto}.fk-plads{height:auto;width:100%;max-width:120px}.fk-stak{gap:4px;border-bottom-width:4px}.fk-stakke p span{font-size:15px;font-stretch:78%}.fk-hoved h3{font-size:min(10.6cqw,50px)}.fk-hoved h3 span:first-child{white-space:nowrap}}
+.fk:not(:has(.fk-valg input:checked)) .fk-svar{display:none}
+.fk-bund{margin-top:20px}
+.fk{overflow-x:clip}
+.fk-ill .fk-under span{display:block}
+.fk-ill .fk-under{max-width:none}
+.fk-stakke p span{margin-top:13px}
+@media (max-width:699px){.fk-hoved{padding-bottom:22px}}
+@media (min-width:700px){.fk-hoved{padding-bottom:44px}}
+/* dem, faergen sejler for */
+.fk-folk{margin-top:clamp(76px,8.5vw,124px)}
+.fk-folk h3{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(34px,5.8cqw,68px);line-height:1.02;letter-spacing:-.008em;word-spacing:.05em}
+.fk-folk h3 span{white-space:nowrap}
+.fk-folk ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:26px}
+.fk-folk li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4.1fr);gap:0 4%;align-items:center;border:0;border-top:3px solid #3A3A36;padding:22px 0 0;margin:0}
+.fk-folk li p{margin:0;max-width:none;line-height:1.2}
+.fk-folk li b{display:block;font-weight:900;font-stretch:72%;font-size:clamp(60px,8.2cqw,96px);line-height:.88;letter-spacing:-.01em}
+.fk-folk li p span{display:block;font-size:17px;font-weight:650;font-stretch:90%;margin-top:8px}
+.fk-ik{display:grid}
+.fk-ik svg{display:block;width:100%;height:auto;fill:currentColor}
+.fk-f1 .fk-ik{grid-template-columns:repeat(40,1fr);gap:clamp(2px,.36cqw,4px)}
+.fk-f2 .fk-ik{grid-template-columns:repeat(50,1fr);gap:4px 3px}
+.fk-f2 i{display:block;aspect-ratio:1;background:#CFCCC2;clip-path:polygon(50% 0,100% 48%,86% 48%,86% 100%,14% 100%,14% 48%,0 48%)}
+.fk-f3 .fk-ik{grid-template-columns:repeat(4,minmax(0,132px));gap:22px;color:var(--roed)}
+.fk-f3 b{color:#fff;background:var(--roed);width:max-content;padding:.02em .16em}
+.fk .fk-fkilde{margin:22px 0 0;font-size:14px;color:var(--mat);max-width:none}
+.fk-fkilde a{color:inherit}
+@media (max-width:760px){.fk-folk h3{font-size:min(10.6cqw,50px)}.fk-folk li{grid-template-columns:minmax(0,1fr);gap:16px}.fk-folk li p{display:flex;align-items:center;gap:14px}.fk-folk li p span{margin:0;font-size:18px}.fk-folk li b{font-size:64px}.fk-folk ul{margin-top:22px}
+.fk-f1 .fk-ik{grid-template-columns:repeat(20,1fr);gap:8px 6px}.fk-f2 .fk-ik{grid-template-columns:repeat(25,1fr);gap:5px 4px}.fk-f3 .fk-ik{gap:12px}}
+@media (max-width:350px){.fk-bund table{font-size:13px;font-stretch:72%}.fk-bund th,.fk-bund td{padding-left:5px}}
+/* samme skrift og hoejder som resten af siden */
+.fk .fk-ill h2{font-weight:850;font-stretch:88%;letter-spacing:-.022em;word-spacing:0;font-size:clamp(40px,6.1cqw,72px)}
+.fk .fk-folk h3,.fk .fk-hoved h3{font-weight:850;font-stretch:88%;letter-spacing:-.02em;word-spacing:0;font-size:clamp(30px,3.8cqw,44px);line-height:1.06}
+.fk-u .fk-linje,.fk-u .fk-linje.fk-tynd{stroke-dasharray:9 6}
+.fk-graf,.fk-folk{margin-top:clamp(60px,6.4vw,92px)}
+.fk .fk-skilt b{font-weight:850}
+@media (max-width:760px){.fk .fk-ill h2{font-size:min(11.4cqw,60px);line-height:1.04}.fk .fk-folk h3,.fk .fk-hoved h3{font-size:min(9.2cqw,44px)}}
+@media (min-width:700px){.fk .fk-hoved{padding-bottom:96px}}
+@media (max-width:699px){
+ .fk{--plot:300px;--band:58px;--akse:42px;--stolpe:5px;padding:30px var(--m) 56px}
+ .fk-hoved{width:auto;padding:0}
+ .fk h2{font-size:min(11.1cqw,52px);line-height:1.05}
+ .fk h2>span{white-space:normal}
+ .fk h2 span span{white-space:nowrap}
+ .fk-under{font-size:17px;margin:10px 0 14px;line-height:1.3}
+ .fk-skilt{position:relative;left:auto;padding:9px 10px 9px}
+ .fk-skilt b{font-size:min(8.75cqw,42px)}
+ .fk-skilt b span{display:inline}
+ .fk-skilt small{font-size:13px;margin-top:4px;font-stretch:80%}
+ .fk-skilt small br{display:none}
+ .fk-krop{position:relative}
+ .fk-felt{height:calc(var(--band) + var(--plot) + var(--akse))}
+ .fk-aflaes{top:8px;font-size:16px;line-height:1.3;width:77%}
+ .fk-aflaes strong{font-stretch:78%}
+ .fk-aflaes .fk-svag{display:block;margin:0;font-size:14px}
+ .fk-aflaes .fk-rk{display:block;font-size:14px}
+ .fk-aflaes i{margin:0 8px 0 0;font-stretch:68%}
+ .fk-aflaes i::before{width:9px;margin-right:4px}
+ .fk-b.fk-26{background:repeating-linear-gradient(135deg,var(--gul) 0 4px,#8D7509 4px 7px)}
+ .fk-b::before{height:3px}
+ .fk-v{font-size:25px}.fk-v.fk-lille{font-size:17px;left:0;transform:none}
+ .fk-v.fk-v23{left:auto;right:calc(100% - var(--r));transform:none}
+ .fk-v.fk-v26{font-size:19px;font-stretch:62%;margin-left:1px}
+ 
+ .fk:has(.fk-valg input:checked) .fk-v26{opacity:0}
+ .fk-a{font-size:13px;font-stretch:78%;line-height:26px}
+ .fk-a:first-child,.fk-a.fk-a0{left:0;transform:none}
+ 
+ .fk-a.fk-valgt{height:20px;line-height:20px;padding:0 5px}
+ .fk-k .fk-kant{stroke-width:7}.fk-k .fk-linje{stroke-width:4}.fk-k .fk-linje.fk-tynd{stroke-width:1.8}.fk-k .fk-kant.fk-tynd{stroke-width:4.5}.fk-k .fk-linje.fk-prik{stroke-dasharray:3 3;stroke-width:2.5}
+ .fk-pt{width:10px;height:10px;margin:0 0 -5px -5px;box-shadow:0 0 0 2px var(--sort)}.fk-pt.fk-hul{border-width:2px}
+ .fk-ende{font-size:18px;font-stretch:68%;line-height:.9;transform:translate(9px,50%)}
+ .fk-ende em{display:block;font-size:13px;font-stretch:62%;line-height:1}
+ .fk-foer{font-size:15px;font-stretch:66%;margin:0 0 5px -4px}
+ .fk-corona{font-size:13px;margin-bottom:7px}
+ .fk-corona .fk-lang{display:none}.fk-corona .fk-kort{display:inline}
+ .fk-note{display:flex;flex-direction:column-reverse;gap:2px;margin:6px 0 12px;font-size:13px}
+ .fk-note>span:last-child{margin-left:0}
+ .fk:has(.fk-valg input:checked) .fk-note>span:first-child{display:block}
+ .fk-valg{column-gap:6px;grid-template-rows:auto;}
+ .fk-valg>div{display:contents}
+ .fk-knap{grid-row:1;min-height:58px;flex-direction:column;justify-content:center;gap:6px;padding:0 2px;font-size:16px;font-stretch:76%}
+ .fk-knap .fk-lang{display:none}.fk-knap .fk-kort{display:inline}
+ .fk-kon{width:32px;height:14px}.fk-kon::after{width:10px;height:10px;top:2px;left:2px}
+ .fk-knap:has(input:checked) .fk-kon::after{transform:translateX(18px)}
+ .fk-svar{grid-column:1/-1;display:none;visibility:visible;min-height:0;margin:14px 0 0;padding-left:12px;border-left:5px solid var(--c);font-size:16px}
+ .fk-svar b{font-size:22px;line-height:1.05;margin-bottom:4px}
+ .fk-valg>div:has(input:checked) .fk-svar{display:block}
+ .fk-bund table{font-size:14px;font-stretch:80%}
+}
+@media (max-width:350px){
+ .fk{--plot:270px;--band:72px}
+ .fk-a{font-stretch:66%}
+ .fk-aflaes strong{font-size:15px;font-stretch:66%}
+ .fk-v.fk-v26{font-size:17px}
+ .fk-ende{font-size:18px;transform:translate(7px,50%)}.fk-ende em{font-stretch:62%}
+ .fk-knap{font-stretch:68%;font-size:15px}
+}
+@media (max-width:600px){.fk-ap{padding-top:21px}}
+@media (max-width:699px){.fk .fk-hoved{padding-bottom:20px}.fk .fk-hoved h3{margin-bottom:18px}}
+@media (max-width:350px){.fk-bund table{font-size:13px;font-stretch:70%}}
+.fk-folk .fk-ik.fo{display:block}
+.fk-folk .fo5{display:block;width:100%;height:auto;max-width:none}
+.fk-folk .fo5.s5{display:none}
+@media(max-width:700px){.fk-folk .fo5.b5{display:none}.fk-folk .fo5.s5{display:block}}
+.fk-tu svg{color:#fff}*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.5 Archivo,Arial,sans-serif;color:var(--sort)}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 [hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-h1,h2,h3{font-weight:850;font-stretch:88%;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
-h2{font-size:clamp(2.1rem,1.3rem + 3.4vw,3.9rem)}
+h1,h2,h3{font-weight:850;font-stretch:88%;letter-spacing:-.022em;line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(2.15rem,1.35rem + 2.9vw,3.5rem)}
 p{text-wrap:pretty}
+main{--flade:#F3F3EF;--svag:#55554f}
+
+/* fælles dele */
 section{padding:clamp(64px,7vw,96px) var(--m)}
-.f-led{font-size:clamp(1.15rem,1.02rem + .55vw,1.4rem);line-height:1.45;max-width:34em;margin-top:clamp(16px,2vw,24px)}
-.f-kilde{font-size:.95rem;line-height:1.6;color:var(--graa);max-width:60em}
-.f-kilde a,.f-note a,blockquote footer a{padding:6px 0}
-.f-note{font-size:.95rem;line-height:1.5;color:var(--graa);max-width:34em}
-.f-pil{display:inline-flex;align-items:center;min-height:44px;font-weight:750;font-size:1.05rem;white-space:nowrap}.f-pil::after{content:"→";margin-left:.4em;text-decoration:none;display:inline-block}
-.f-hvem{margin-top:14px;padding-top:14px;border-top:1px solid var(--linje);font-size:.95rem;line-height:1.45;color:#2b2b28;max-width:34em}
-.f-gaa{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.maerke{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.05rem;line-height:1.3;margin-bottom:16px}
+.maerke::before{content:"";width:22px;height:4px;background:var(--roed);flex:none}
+.tekst{font-size:clamp(1.15rem,1.05rem + .4vw,1.3rem);line-height:1.45;max-width:30em}
+.kilde{font-size:.95rem;line-height:1.45;color:var(--svag);margin-top:14px;max-width:38em}
+.kilde a{padding:6px 0}
+.videre{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;font-weight:800;font-size:1.1rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.videre::after{content:"→";font-weight:500}
+mark{background:linear-gradient(transparent 62%,var(--gul) 62%);color:inherit;padding:0 2px}
+blockquote{font-weight:850;font-stretch:88%;font-size:clamp(1.75rem,1.2rem + 2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;padding-left:18px;border-left:6px solid var(--gul);text-wrap:balance}
+.kilde.cit{padding-left:24px;margin-top:12px}
+.gaa{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+main>section+section{border-top:1px solid var(--linje)}
+main>.bil,main>.bil+section,main>.fk,main>.fk+section,main>.stoed,main>.stoed+section{border-top:0}
 
-/* toppen */
-.f-helt{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#fff;min-height:min(640px,calc(100svh - 112px))}
-@media(min-width:1500px){.f-helt{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
-.f-helt-tx{container-type:inline-size;align-self:center;padding:clamp(32px,3.4vw,52px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,52px) max(var(--m),calc((100vw - var(--b))/2))}
-h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),11.6cqw);line-height:.98;max-width:10.5em}
-.f-helt .f-led{max-width:27em}
-.f-helt .f-gaa{margin-top:clamp(22px,2.6vw,34px)}
-.f-helt .f-note{margin-top:14px}
-.f-helt .n-maal{flex:1 1 200px;max-width:280px}
-.f-kort{position:relative;background:#D3DDE1;min-height:340px;overflow:hidden}
-.f-kortfelt{position:absolute;inset:0}.f-legende{display:none}
-.f-kort .kort{position:absolute;inset:0;width:100%;height:100%;font-family:Archivo,Arial,sans-serif}
-.f-kort figcaption{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.94);padding:8px 14px;font-size:.9rem;line-height:1.3;color:#3d3d39}
-.kort .land{fill:#fff;stroke:#aebabf;stroke-width:3}.kort .lolland{font-size:40px;font-weight:650;letter-spacing:.14em;fill:#8a9499}.kort .oe{fill:var(--gul);stroke:var(--sort);stroke-width:5;stroke-linejoin:round}
-.kort .ny{fill:none;stroke:var(--roed);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}.kort .ny.soe{stroke-dasharray:2 30}
-.kort .gl{fill:none;stroke:var(--groen);stroke-width:15;stroke-linecap:round;stroke-dasharray:2 30}
-.kort .bag{stroke:#fff;stroke-width:29;stroke-dasharray:none}
+/* toppen: overskrift, kort, før og nu */
+.helt{padding:0;display:flex;flex-direction:column}
+.helt-tx{display:contents}
+.helt-tx>*{margin-left:var(--m);margin-right:var(--m)}
+h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw);line-height:.98;order:1;margin-top:28px;margin-bottom:22px}
+.helt-kort{order:2}
+.kortfelt{aspect-ratio:5/4;background:var(--hav);overflow:hidden;position:relative;--hav:#D3DDE1}
+.foernu{order:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.foernu div{border-top:5px solid var(--groen);padding-top:10px}
+.foernu div+div{border-top-color:var(--roed)}
+.foernu i{font-style:normal;font-weight:750;font-size:.98rem;display:block;margin-bottom:4px}
+.foernu b{display:block;font-weight:850;font-stretch:88%;font-size:clamp(2rem,1.6rem + 1.4vw,2.7rem);line-height:1;letter-spacing:-.02em}
+.foernu small{display:block;font-size:1rem;line-height:1.3;margin-top:6px;color:var(--svag)}
+.helt .tekst{order:4;margin-top:24px}
+.helt .gaa{order:5;margin-top:24px}
+.helt .n-knap{flex:1 1 220px}
+.helt .n-maal{flex:1 1 220px;max-width:none}
+.hvem{order:6;font-size:.95rem;line-height:1.45;color:var(--svag);margin-top:18px;margin-bottom:56px;max-width:36em}
+
+/* kortet */
+.kort{position:absolute;inset:0;width:100%;height:100%;font-family:Archivo,Arial,sans-serif}
+.kort .land{fill:#fff;stroke:#aebabf;stroke-width:3}
+.kort .lolland{font-size:50px;font-weight:650;letter-spacing:.14em;fill:#8d9aa0}
+.kort .oe{fill:var(--gul);stroke:var(--sort);stroke-width:5;stroke-linejoin:round}
+.kort .ny{fill:none;stroke:var(--roed);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.kort .ny.soe,.kort .gl{stroke-dasharray:2 30}
+.kort .gl{fill:none;stroke:var(--groen);stroke-width:16;stroke-linecap:round}
+.kort .bag{stroke:#fff;stroke-width:30;stroke-dasharray:none}
 .kort .by circle{fill:#fff;stroke:var(--sort);stroke-width:8}
-.kort .sted{font-size:42px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:11px;stroke-linejoin:round}
-.kort .sted.paa{stroke:none}
-.kort .chip rect{fill:#fff;stroke-width:5}.kort .groen rect{stroke:var(--groen)}.kort .roed rect{stroke:var(--roed)}
-.kort .c1{font-size:46px;font-weight:850;font-stretch:88%}.kort .c2{font-size:33px;font-weight:600;fill:var(--sort)}
-.kort .groen .c1{fill:var(--groen)}.kort .roed .c1{fill:var(--roed)}
+.kort .sted{font-size:56px;font-weight:800;font-stretch:92%;fill:var(--sort);paint-order:stroke;stroke:#fff;stroke-width:13px;stroke-linejoin:round}
+.kort .sted.paa{stroke:none;font-size:44px}
+.kort .chip{display:none}
 
-/* tre tal */
-.f-tal{background:var(--sort);color:#fff}
-.f-tal .n-ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
-.f-tal .n-ind>div{border-top:3px solid #fff;padding-top:18px}
-.f-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .14em;font-size:clamp(3.5rem,1.5rem + 4.6vw,5.8rem);font-weight:850;font-stretch:84%;letter-spacing:-.035em;line-height:.95;color:var(--gul);font-variant-numeric:tabular-nums}
-.f-t s{text-decoration:none;color:#fff;opacity:.6}
-.f-t i{font-style:normal;font-size:.5em;color:#fff;opacity:.6;transform:translateY(-.32em);letter-spacing:0;margin:0 .06em}
-.f-tal h2{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.15;letter-spacing:-.01em;margin-top:10px}
-.f-tal p:not(.f-t){margin-top:10px;font-size:1.05rem;line-height:1.5;color:#deded7;max-width:26em}
-.f-tal .f-pil{color:#fff;margin-top:6px}
+/* billedbånd: foto i fuld bredde med teksten oven på himlen */
+.bil{padding:0;display:grid;color:#fff;position:relative;isolation:isolate}
+.bil>.bg,.bil>.paa{grid-area:1/1}
+.bil>.bg{width:100%;height:100%;min-height:min(132vw,620px);max-height:820px;object-fit:cover;object-position:50% 100%;z-index:-2}
+.bil::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,30,48,.86) 0,rgba(9,30,48,.82) 50%,rgba(9,30,48,0) 80%)}
+.bil>.paa{padding:clamp(40px,6vw,80px) var(--m) clamp(200px,34vw,300px)}
+.bil .kilde{color:#e6edf2}
+.bil.nat::before{background:linear-gradient(180deg,rgba(6,16,26,.9) 0,rgba(6,16,26,.8) 55%,rgba(6,16,26,.55) 100%)}
+.bil.nat>.bg{object-position:50% 70%}
+.bil.nat>.paa{padding-bottom:clamp(150px,24vw,260px)}
+.bil .tekst{margin-top:16px}
 
-/* natten */
-.f-nat{background:#fff}
-.f-nat .n-ind{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:start;border-left:8px solid var(--roed);padding-left:clamp(18px,3vw,40px)}
-.f-nat h2{font-size:clamp(1.9rem,1.2rem + 2.9vw,3.4rem)}
-.f-nat p{font-size:1.1rem;line-height:1.5}.f-nat p+p{margin-top:12px}.f-nat .f-kilde{font-size:.95rem}
+/* to spalter på store skærme, stablet på telefon */
+.to>.n-ind{display:flex;flex-direction:column}
+.to .f{margin:26px 0 24px}
+.foto{margin-left:calc(var(--m)*-1)!important;margin-right:calc(var(--m)*-1)!important}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto.hoej img{aspect-ratio:4/5;object-position:50% 100%}
+.b blockquote{margin-top:34px}
+.b .tekst+.kilde+blockquote{margin-top:36px}
+.pris .b blockquote{margin-top:0}
+.pris .b .tekst{margin-top:22px}
+
+/* ni færger */
+.faerger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+.faerger img{width:100%}
+.faerger .vaek{opacity:.2;filter:grayscale(1)}
 
 /* pengene */
-.f-penge{background:var(--hav)}
-.f-penge .f-kilde{margin-top:22px}.f-penge .f-pil{margin-top:8px}
-.f-bjaelke{margin-top:clamp(32px,4vw,52px)}
-.f-bj{display:flex;height:clamp(54px,7vw,84px);gap:4px}
-.f-bj i{display:block;min-width:10px}
-.f-bj .a{background:var(--gul);box-shadow:inset 0 0 0 3px var(--sort)}
-.f-bj .b{background:#3a3a36}
-.f-bj .c{background:repeating-linear-gradient(135deg,#fff 0 7px,#a9a9a2 7px 10px);box-shadow:inset 0 0 0 3px #77776f}
-.f-bjaelke ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(20px,3vw,44px);margin-top:18px}
-.f-bjaelke li{position:relative;padding-left:30px;font-size:1rem;line-height:1.45;color:#2b2b28}
-.f-bjaelke li b{display:block;font-size:1.2rem;font-weight:850;font-stretch:90%;color:var(--sort)}
-.f-bjaelke li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px}
-.f-bjaelke li.a::before{background:var(--gul);box-shadow:inset 0 0 0 3px var(--sort)}
-.f-bjaelke li.b::before{background:#3a3a36}
-.f-bjaelke li.c::before{background:repeating-linear-gradient(135deg,#fff 0 4px,#b9b9b2 4px 6px);box-shadow:inset 0 0 0 2px #8a8a82}
-blockquote p{font-size:clamp(1.5rem,1.1rem + 1.7vw,2.5rem);font-weight:850;font-stretch:88%;line-height:1.1;letter-spacing:-.018em;text-wrap:balance}
-blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--graa);max-width:36em}
+.bj{display:flex;height:60px;gap:4px}
+.bj i{display:block}
+.bj .m{flex:69.6;background:var(--sort)}
+.bj .e{flex:27.5;background:repeating-linear-gradient(135deg,var(--sort) 0 2px,transparent 2px 8px);opacity:.6}
+.bj .g{flex:0 0 3%;min-width:12px;background:var(--gul);box-shadow:inset 0 0 0 2px var(--sort)}
+.forkl{margin-top:16px}
+.forkl li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;font-size:1.05rem;line-height:1.35;padding:7px 0}
+.forkl b{font-weight:850;white-space:nowrap}
 
-/* færgelejet */
-.f-leje{background:#fff}
-.f-leje .n-ind{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
-.f-leje figure{display:flex;flex-direction:column}
-.f-leje img{width:100%;height:auto;flex:1;min-height:0;aspect-ratio:1700/957;object-fit:cover;object-position:30% 50%}
-.f-leje figcaption{margin-top:10px;font-size:.95rem;font-weight:650}
-.f-leje ul{margin-top:clamp(20px,2.4vw,30px);display:grid}
-.f-leje li{padding:14px 0;border-top:1px solid var(--linje);font-size:1.08rem;line-height:1.45}
-.f-leje li:last-child{border-bottom:1px solid var(--linje)}
-.f-leje li b{font-weight:800}
-.f-slag{margin-top:22px;font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);font-weight:850;font-stretch:90%;line-height:1.2;letter-spacing:-.01em}
-.f-leje .f-kilde{margin-top:16px}
+/* punkter */
+.fakta{border-top:2px solid var(--sort)}
+.fakta li{padding:14px 0;border-bottom:1px solid var(--linje);font-size:1.1rem;line-height:1.38}
+.fakta b{font-weight:800}
 
-/* mennesker */
-.f-folk{background:var(--hav)}
-.f-tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(28px,4vw,52px)}
-.f-tre li{border-top:3px solid var(--sort);padding-top:16px}
-.f-tre h3{font-size:clamp(1.35rem,1.15rem + .8vw,1.75rem);line-height:1.1;letter-spacing:-.012em}
-.f-tre p{margin-top:10px;font-size:1.05rem;line-height:1.5}
-.f-tre .f-kilde{margin-top:8px;font-size:.95rem}
-.f-folk blockquote{margin-top:clamp(36px,5vw,64px);border-left:8px solid var(--gul);padding-left:clamp(16px,2.4vw,32px);max-width:46em}
-.f-folk blockquote p{font-size:clamp(1.7rem,1.2rem + 2.2vw,3rem)}
-.f-folk .f-pil{margin-top:clamp(18px,2vw,28px)}
+/* politikernes ord */
+.ord-to{display:grid;gap:0}
+.ord-to .q2{margin-top:44px}
+.roeg{position:relative;aspect-ratio:100/50;margin:0 calc(var(--m)*-1) 26px;overflow:hidden}
+.roeg .r{position:absolute;left:-15%;top:2%;width:70%;max-width:none}
+.roeg .fg{position:absolute;left:44.5%;top:38%;width:55%;max-width:none}
+.svar{font-weight:850;font-stretch:88%;font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);line-height:1.12;letter-spacing:-.015em;margin-top:26px;padding:18px 20px;background:var(--sort);color:#fff}
 
-/* kravene */
-.f-krav{background:var(--gul)}
-.f-krav h2{font-size:clamp(2.6rem,1.3rem + 5.4vw,5.6rem);line-height:.96}
-.f-krav ol{counter-reset:k;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,56px);margin-top:clamp(28px,4vw,52px)}
-.f-krav li{counter-increment:k;border-top:3px solid var(--sort);padding-top:14px}
-.f-krav li::before{content:counter(k);display:block;font-size:1rem;font-weight:850;margin-bottom:8px}
-.f-krav h3{font-size:clamp(1.3rem,1.12rem + .7vw,1.65rem);line-height:1.12;letter-spacing:-.012em}
-.f-krav li p{margin-top:8px;font-size:1.02rem;line-height:1.5;color:#2b2408}
-.f-krav .f-gaa{margin-top:clamp(32px,4vw,52px)}
-.f-krav .n-maal i{background:var(--gul)}.f-krav .n-maal span{color:#4b3f00}
-.f-krav .f-note{margin-top:18px;color:#4b3f00;max-width:40em}
+/* stødet */
+.stoed{background:var(--gul)}
+.stoed .maerke::before{background:var(--sort)}
+.stoed ol{counter-reset:k;border-top:2px solid var(--sort)}
+.stoed li{counter-increment:k;display:grid;grid-template-columns:1.2em 1fr;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(20,20,20,.35);font-weight:750;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.25}
+.stoed li::before{content:counter(k);font-weight:850}
+.stoed h2{font-size:clamp(3rem,1.6rem + 6vw,5.4rem);line-height:.95;margin-top:40px}
+.stoed .tekst{margin:16px 0 24px;font-size:clamp(1.25rem,1.1rem + .7vw,1.6rem)}
+.stoed .n-knap{flex:1 1 220px}
+.stoed .n-maal{margin-top:20px;max-width:420px}
+.stoed .n-maal i{background:var(--gul)}
+.stoed .n-maal span{color:#4b3f00}
+.ogsaa{font-size:.98rem;line-height:1.45;margin-top:20px;color:#3d3300;max-width:34em}
 
-/* hele sagen */
-.f-sagen{background:#fff}
-.f-sagen ul{margin-top:clamp(24px,3vw,40px);border-top:3px solid var(--sort)}
-.f-sagen li a{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:clamp(16px,2vw,24px) 0;border-bottom:1px solid var(--linje);text-decoration:none}
-.f-sagen li b{font-size:clamp(1.45rem,1.15rem + 1.2vw,2.1rem);font-weight:850;font-stretch:88%;letter-spacing:-.018em;line-height:1.1}
-.f-sagen li span{font-size:1.05rem;color:#2b2b28}
-.f-sagen li i{font-style:normal;font-size:1.5rem;font-weight:700;transition:transform .15s}
-.f-sagen li a:hover b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em}
-.f-sagen li a:hover i{transform:translateX(6px)}
+/* trin for trin */
+.kort5{display:grid;gap:12px;margin-top:26px;counter-reset:t}
+.kort5 a{counter-increment:t;display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center;text-decoration:none;background:var(--flade);min-height:88px;padding-right:14px}
+.kort5 a::before{content:counter(t);align-self:stretch;display:grid;place-items:center;background:var(--sort);color:#fff;font-weight:850;font-stretch:84%;font-size:2rem}
+.kort5 b{display:block;font-weight:850;font-stretch:88%;font-size:1.35rem;line-height:1.1}
+.kort5 span{display:block;font-size:1rem;line-height:1.3;color:var(--svag);margin-top:4px}
+.kort5 i{display:none}
+.kort5 a:hover b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em}
 
-@media(max-width:900px){
- body{font-size:1.0625rem}
- .f-helt{grid-template-columns:minmax(0,1fr);min-height:0}
- .f-helt{display:flex;flex-direction:column}
- .f-helt-tx{display:contents}
- .f-helt-tx>*{margin-left:var(--m);margin-right:var(--m)}
- .f-helt h1{order:1;margin-top:24px;margin-bottom:20px;font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),10.2vw)}
- .f-kort{order:2}.f-led{order:3;margin-top:24px}.f-gaa{order:4}.f-note{order:5}.f-hvem{order:6;margin-bottom:32px}
- .f-kort{min-height:0;background:#fff;overflow:visible}
- .f-kortfelt{position:relative;inset:auto;aspect-ratio:5/4;background:#D3DDE1;overflow:hidden}
- .kort .chip{display:none}.kort .sted{font-size:56px;stroke-width:13px}.kort .lolland{font-size:50px}.kort .sted.paa{font-size:44px}
- .f-legende{display:grid;gap:10px;padding:16px var(--m) 4px;font-size:1rem;line-height:1.35}
- .f-legende li{position:relative;padding-left:30px}
- .f-legende li::before{content:"";position:absolute;left:0;top:.42em;width:20px;height:6px;border-radius:3px;background:var(--groen)}
- .f-legende .g::before{background:radial-gradient(circle at 3px 3px,var(--groen) 3px,transparent 3.4px) 0 0/8px 6px repeat-x;border-radius:0;width:22px}
- .f-legende .r::before{background:var(--roed)}
- .f-legende b{font-weight:850}.f-legende .g b{color:var(--groen)}.f-legende .r b{color:var(--roed)}
- .f-kort figcaption{position:static;padding:6px var(--m) 0;background:none}
- .f-tal .n-ind{grid-template-columns:1fr;gap:30px}
- .f-bjaelke ul,.f-krav ol{grid-template-columns:1fr}
- .f-leje .n-ind,.f-nat .n-ind,.f-tre{grid-template-columns:1fr}
- .f-sagen li a{grid-template-columns:minmax(0,1fr) auto}.f-sagen li span{grid-column:1;grid-row:2}.f-sagen li i{grid-row:1/3;align-self:center}
- .f-gaa .n-knap.stor{flex:1 1 auto}
- .f-gaa .n-maal{flex:1 1 100%;max-width:none}
- .f-leje img{flex:none}
+/* grafen */
+section.fk{padding:clamp(64px,7vw,96px) var(--m)}
+.fk .fk-a,.fk .fk-note,.fk .fk-note span,.fk .fk-ende em{font-size:14px}
+.hvem a{padding:6px 0}
+.fk .fk-graf{margin-top:0}
+.fk-mere .led{display:none}
+.fk-mere .kilde{margin-top:6px;max-width:62em}
+.fk .fk-hoved h3{text-wrap:initial}
+
+/* ===== store skærme ===== */
+@media(min-width:900px){
+ .helt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(660px,calc(100svh - 112px))}
+ .helt-tx{display:block;container-type:inline-size;align-self:center;padding:clamp(32px,3.4vw,52px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,52px) max(var(--m),calc((100vw - var(--b))/2))}
+ .helt-tx>*{margin-left:0;margin-right:0}
+ h1{font-size:min(clamp(2.45rem,.9rem + 3.3vw,4.5rem),11.6cqw);margin-top:0;max-width:10.5em}
+ .helt-kort{order:0;position:relative;min-height:100%}
+ .kortfelt{position:absolute;inset:0;aspect-ratio:auto}
+ .foernu{max-width:30em;margin-top:26px}
+ .hvem{margin-bottom:0}
+ .helt .n-knap,.helt .n-maal{flex:0 1 auto}
+ .helt .n-maal{max-width:280px;flex:1 1 200px}
+
+ .bil>.bg{min-height:0;height:clamp(520px,74vh,760px);max-height:none}
+ .bil>.paa{padding-bottom:0}
+ .bil h2{max-width:11em}
+ .bil .tekst{max-width:24em}
+ .bil::before{background:linear-gradient(90deg,rgba(9,30,48,.88) 0,rgba(9,30,48,.82) 56%,rgba(9,30,48,0) 88%)}
+ .bil>.bg{object-position:50% 62%}
+ .bil>.paa{display:flex;align-items:center;padding-top:0}
+ .bil>.paa>.n-ind{width:100%}
+ .bil.nat>.paa{padding-bottom:0}
+ .bil.nat::before{background:linear-gradient(90deg,rgba(6,16,26,.92) 0,rgba(6,16,26,.82) 45%,rgba(6,16,26,.5) 100%)}
+ .bil.nat>.bg{object-position:50% 62%}
+
+ .to>.n-ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a f" "b f";gap:0 clamp(48px,6vw,104px);align-items:center}
+ .to.omv>.n-ind{grid-template-areas:"f a" "f b"}
+ .to .a{grid-area:a;align-self:end}
+ .to .b{grid-area:b;align-self:start;margin-top:24px}
+ .to .f{grid-area:f;margin:0!important}
+ .foto img{aspect-ratio:5/4}
+ .foto.hoej img{aspect-ratio:4/5;max-height:640px}
+ .faerger{gap:14px 22px;max-width:520px;justify-self:center;width:100%}
+ .penge .f{align-self:center}
+ .bj{height:72px}
+ .ord-to{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"q1 r" "q1 q2";gap:0 clamp(48px,6vw,104px);align-items:start}
+ .ord-to .q1{grid-area:q1}.ord-to .q2{grid-area:q2;margin-top:0}
+ .roeg{grid-area:r;margin:-20px 0 26px}
+ .stoed>.n-ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(48px,6vw,104px);align-items:center}
+ .stoed h2{margin-top:0}
+ .stoed .n-knap{flex:0 1 auto}
+ .kort5{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+ .kort5 a{grid-template-columns:1fr;gap:0;align-items:start;align-content:start;padding:0 0 20px;min-height:0;height:100%}
+ .kort5 a::before{height:84px;justify-content:start;padding-left:18px;margin-bottom:16px;font-size:2.4rem}
+ .kort5 b,.kort5 span{padding:0 18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.f-sagen li i{transition:none}}
+@media(min-width:1500px){.helt{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
 </style>
 </head>
 <body class="forside">
@@ -273,15 +582,15 @@ blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--
 <details class="n-menu"><summary><span>Menu</span></summary><nav aria-label="Sider på telefon"><a href="omvejen.html">Omvejen</a><a href="konsekvenser.html">Konsekvenserne</a><a href="pengene.html">Pengene</a><a href="forloebet.html">Forløbet</a><a href="politiker.html">Til politikere</a><a href="kilder.html">Kilder</a></nav></details>
 </div></header>
 <main id="indhold">
-<section class="f-helt">
-<div class="f-helt-tx">
+<section class="helt">
+<div class="helt-tx">
 <h1>De flyttede færgen 15&nbsp;km&nbsp;væk. Og kaldte det en&nbsp;besparelse.</h1>
-<p class="f-led">Askø og Lilleø ligger nord for Lolland. Færgen sejlede dertil fra Bandholm i 143 år. I 2025 flyttede Lolland Kommune den til Kragenæs.</p>
-<div class="f-gaa"><a class="n-knap stor" href="https://www.bevarbandholm.dk/#Skrivunder">Skriv under</a><p class="n-maal "><b>3.063 har skrevet under.</b> <span>Målet er 3.500.</span><i><s style="width:87.5%"></s></i></p></div>
-<p class="f-note">Knappen åbner underskriftssiden på bevarbandholm.dk. Du oplyser kun navn, mail og postnummer.</p>
-<p class="f-hvem">Bag siden står Bevar Bandholm: øboere, erhvervsdrivende og sommerhusejere på Askø og Lilleø.</p>
+<div class="foernu"><div><i>Før, fra Bandholm</i><b>30 min.</b><small>5,9 km med færgen</small></div><div><i>Nu, over Kragenæs</i><b>60 min.</b><small>15,4 km i bil og 10,2 km med færgen</small></div></div>
+<p class="tekst">Askø og Lilleø ligger nord for Lolland. Færgen sejlede dertil fra Bandholm i 143 år. I 2025 flyttede Lolland Kommune den.</p>
+<div class="gaa"><a class="n-knap stor" href="https://www.bevarbandholm.dk/#Skrivunder">Skriv under</a><p class="n-maal "><b>3.063 har skrevet under.</b> <span>Målet er 3.500.</span><i><s style="width:87.5%"></s></i></p></div>
+<p class="hvem">Bag siden står Bevar Bandholm: øboere, erhvervsdrivende og sommerhusejere på Askø og Lilleø. Afstandene er målt i Google Earth, og tiderne er uden ventetid: <a href="kilder.html#forsiden">kilder</a>.</p>
 </div>
-<figure class="f-kort"><div class="f-kortfelt"><svg class="kort" viewBox="950 1000 1400 1070" preserveAspectRatio="xMidYMid meet" overflow="visible" role="img" aria-labelledby="kort-t">
+<figure class="helt-kort"><div class="kortfelt"><svg class="kort" viewBox="950 1000 1400 1070" preserveAspectRatio="xMidYMid meet" overflow="visible" role="img" aria-labelledby="kort-t">
 <title id="kort-t">Kort. Før sejlede færgen 5,9 km fra Bandholm til Askø på 30 minutter. Nu kører man 15,4 km til Kragenæs og sejler 10,2 km derfra. Det tager 60 minutter.</title>
 <path class="land" d="M3390 1793L3375 1766L3374 1750L3371 1744L3348 1717L3351 1707L3350 1694L3356 1692L3361 1682L3358 1668L3363 1658L3362 1646L3374 1640L3387 1621L3393 1602L3400 1602L3400 1576L3395 1571L3388 1556L3383 1551L3374 1549L3365 1551L3297 1569L3273 1573L3270 1575L3267 1584L3258 1591L3252 1587L3259 1580L3256 1575L3246 1575L3242 1582L3236 1580L3232 1571L3225 1575L3220 1570L3221 1564L3216 1559L3208 1555L3199 1557L3195 1551L3168 1538L3160 1528L3108 1491L3088 1472L3036 1429L3010 1401L3000 1397L3001 1393L2996 1387L2991 1385L2985 1373L2973 1338L2966 1334L2939 1337L2935 1331L2921 1323L2916 1311L2903 1297L2897 1284L2875 1284L2840 1266L2823 1274L2797 1279L2782 1275L2770 1261L2765 1259L2760 1266L2754 1287L2760 1309L2773 1328L2786 1335L2807 1371L2817 1395L2824 1403L2830 1418L2831 1435L2816 1471L2810 1517L2798 1558L2796 1588L2797 1602L2802 1612L2810 1619L2815 1618L2817 1624L2836 1640L2846 1658L2846 1691L2848 1714L2846 1718L2833 1719L2829 1723L2837 1730L2847 1728L2850 1721L2854 1723L2849 1739L2837 1764L2830 1774L2817 1777L2814 1773L2820 1764L2818 1761L2813 1760L2809 1769L2804 1773L2805 1782L2791 1778L2785 1774L2783 1768L2789 1746L2787 1731L2794 1728L2800 1729L2803 1724L2799 1721L2794 1723L2783 1720L2769 1722L2746 1741L2715 1778L2686 1793L2667 1806L2671 1840L2662 1851L2653 1854L2649 1861L2643 1857L2634 1857L2633 1846L2619 1831L2612 1819L2593 1812L2578 1801L2569 1803L2569 1811L2562 1807L2560 1801L2549 1797L2546 1800L2546 1807L2550 1818L2536 1819L2539 1805L2536 1798L2541 1791L2519 1766L2484 1750L2472 1747L2469 1737L2461 1737L2445 1729L2437 1736L2438 1744L2436 1747L2426 1753L2421 1749L2417 1750L2416 1758L2409 1759L2400 1777L2397 1780L2378 1785L2376 1792L2370 1787L2358 1786L2346 1780L2338 1784L2331 1803L2323 1842L2335 1877L2345 1890L2362 1896L2373 1905L2391 1942L2391 1947L2401 1962L2421 1975L2459 1976L2483 2000L2495 2004L2507 2005L2514 2012L2512 2017L2511 2032L2507 2038L2509 2042L2513 2044L2527 2044L2542 2054L2565 2088L2583 2107L2585 2116L2591 2124L2617 2145L2636 2155L2642 2164L2657 2177L2671 2195L2666 2195L2662 2187L2650 2190L2645 2183L2629 2173L2616 2160L2585 2144L2578 2128L2566 2114L2560 2111L2553 2112L2547 2104L2544 2084L2531 2064L2512 2053L2501 2043L2504 2036L2498 2031L2493 2033L2492 2038L2480 2040L2471 2047L2437 2050L2418 2045L2407 2046L2388 2053L2383 2058L2351 2069L2345 2064L2338 2065L2326 2053L2319 2051L2312 2039L2296 2020L2283 2012L2252 2013L2222 2023L2219 2030L2190 2019L2187 2012L2181 2009L2173 2008L2156 2012L2146 2005L2120 2003L2075 1981L2043 1972L2030 1971L2019 1975L2001 1987L1996 1993L1979 1991L1960 1983L1947 1982L1931 1984L1913 1954L1924 1947L1934 1930L1928 1921L1919 1926L1914 1913L1910 1913L1896 1924L1885 1923L1829 1891L1805 1908L1793 1913L1785 1912L1775 1900L1773 1885L1765 1878L1765 1866L1761 1855L1764 1841L1774 1824L1772 1817L1772 1798L1766 1784L1762 1784L1757 1789L1755 1782L1750 1777L1757 1774L1767 1776L1773 1771L1775 1762L1784 1756L1790 1736L1791 1721L1785 1709L1760 1675L1754 1670L1742 1667L1737 1669L1732 1664L1719 1660L1712 1661L1706 1658L1693 1657L1685 1663L1680 1660L1677 1653L1669 1652L1665 1647L1657 1645L1649 1649L1650 1662L1636 1650L1623 1656L1615 1666L1601 1662L1591 1665L1587 1671L1582 1687L1576 1690L1571 1696L1568 1693L1568 1684L1546 1674L1538 1662L1543 1647L1571 1617L1574 1609L1565 1597L1558 1598L1553 1606L1549 1601L1537 1597L1528 1603L1522 1598L1504 1597L1504 1591L1489 1574L1467 1559L1448 1537L1434 1529L1415 1528L1399 1530L1378 1525L1374 1527L1376 1533L1366 1535L1374 1523L1345 1487L1315 1473L1295 1468L1273 1455L1265 1458L1259 1447L1261 1442L1259 1438L1244 1418L1217 1375L1171 1345L1163 1326L1158 1321L1160 1316L1158 1301L1155 1295L1160 1291L1159 1285L1169 1269L1174 1248L1172 1235L1163 1209L1141 1169L1145 1152L1140 1144L1152 1139L1154 1132L1150 1130L1144 1131L1124 1124L1115 1113L1093 1102L1077 1083L1064 1077L1053 1074L1046 1078L1021 1069L1001 1065L997 1067L997 1073L1004 1078L996 1085L997 1076L993 1071L996 1067L994 1063L983 1059L971 1051L966 1051L959 1045L936 1045L914 1054L902 1043L889 1009L874 984L867 980L869 976L867 972L841 935L832 919L827 916L828 912L819 897L768 839L762 837L758 841L753 837L757 832L755 828L714 804L710 798L707 784L677 779L659 770L651 764L646 755L625 735L618 741L621 747L630 752L627 756L621 748L610 743L606 744L605 739L594 731L597 725L593 721L538 714L501 712L494 717L485 712L421 706L374 704L367 709L361 705L304 699L257 689L228 685L222 688L217 684L188 682L179 687L168 688L141 682L120 681L89 687L77 691L57 703L47 719L33 726L31 730L32 736L28 739L12 733L7 735L6 740L8 760L0 762L0 2900L2154 2900L2144 2895L2129 2883L2123 2873L2127 2849L2133 2840L2125 2828L2132 2824L2134 2811L2140 2800L2137 2796L2118 2794L2121 2789L2135 2787L2139 2783L2132 2773L2139 2764L2138 2756L2123 2739L2115 2736L2094 2736L2091 2745L2096 2767L2093 2783L2084 2789L2064 2793L2050 2800L2054 2816L2061 2825L2062 2831L2060 2839L2050 2854L2053 2868L2050 2879L2046 2882L2048 2869L2045 2862L2041 2861L2037 2868L2031 2868L2025 2854L2016 2854L2007 2860L1998 2853L1993 2836L1996 2829L1993 2823L1988 2822L1979 2834L1976 2834L1973 2828L1960 2819L1938 2786L1935 2784L1930 2786L1926 2783L1934 2776L1928 2768L1926 2759L1913 2739L1907 2736L1898 2725L1893 2723L1891 2717L1879 2706L1877 2696L1884 2695L1887 2690L1873 2670L1870 2661L1874 2656L1882 2655L1887 2649L1898 2654L1901 2653L1903 2649L1900 2636L1902 2628L1920 2616L1927 2614L1935 2621L1946 2618L1948 2609L1946 2578L1955 2580L1959 2592L1976 2613L2007 2628L2018 2646L2029 2646L2032 2650L2029 2657L2032 2663L2043 2668L2053 2668L2064 2673L2071 2674L2074 2679L2075 2687L2085 2701L2093 2710L2104 2717L2113 2715L2135 2700L2146 2703L2172 2720L2208 2707L2216 2710L2223 2716L2230 2727L2244 2724L2254 2727L2259 2725L2269 2726L2280 2714L2291 2708L2298 2698L2307 2696L2313 2702L2328 2704L2338 2716L2346 2720L2355 2729L2362 2744L2365 2760L2372 2764L2374 2811L2377 2819L2391 2838L2394 2856L2411 2862L2429 2877L2431 2887L2420 2874L2416 2874L2414 2877L2430 2896L2433 2897L2437 2892L2446 2900L3400 2900L3400 1858L3389 1850L3393 1840L3388 1819ZM3207 1587L3215 1588L3225 1581L3232 1584L3231 1589L3223 1596L3226 1601L3240 1611L3235 1614L3231 1621L3221 1615L3220 1598L3215 1595L3208 1599L3209 1592ZM2528 2020L2516 2011L2519 2007L2525 2006ZM1772 1759L1766 1755L1766 1753L1771 1751ZM1139 1321L1136 1329L1134 1330L1133 1327ZM913 1061L910 1059L913 1056L915 1059ZM2572 1816L2568 1817L2569 1812ZM2535 2021L2531 2021L2539 2017ZM2816 1615L2818 1615L2816 1618ZM2999 1398L2997 1401L2996 1401L2996 1399ZM3400 680L3386 682L3371 695L3366 703L3371 707L3371 712L3366 714L3361 710L3358 712L3335 756L3310 794L3309 802L3313 807L3321 810L3326 809L3351 813L3362 821L3363 826L3360 843L3356 846L3343 871L3333 876L3313 877L3295 873L3289 861L3274 852L3258 847L3251 850L3228 889L3213 907L3198 931L3200 938L3196 942L3189 938L3175 943L3173 946L3176 952L3174 960L3161 964L3161 976L3175 992L3193 999L3202 999L3220 994L3228 986L3233 993L3263 1001L3298 995L3312 994L3354 1003L3370 1003L3377 995L3385 995L3400 1006ZM3400 1246L3387 1266L3382 1278L3373 1309L3368 1335L3368 1361L3379 1397L3390 1413L3400 1436ZM2374 2875L2382 2867L2385 2858L2369 2834L2357 2821L2344 2814L2342 2810L2337 2807L2332 2808L2327 2813L2310 2818L2303 2808L2295 2809L2292 2803L2300 2799L2304 2790L2302 2786L2297 2784L2287 2789L2279 2783L2271 2781L2258 2782L2254 2786L2257 2790L2266 2791L2271 2794L2272 2812L2266 2832L2269 2837L2284 2849L2286 2854L2274 2852L2263 2855L2244 2852L2234 2837L2230 2835L2219 2834L2212 2838L2206 2833L2193 2836L2184 2832L2175 2832L2168 2839L2180 2857L2190 2861L2200 2875L2188 2900L2386 2900L2374 2891L2378 2883ZM2368 2894L2368 2891L2370 2892ZM1592 850L1624 858L1644 860L1657 860L1682 849L1736 856L1763 853L1787 864L1791 862L1795 852L1796 831L1802 813L1795 777L1775 750L1758 732L1746 715L1738 698L1718 674L1715 667L1686 647L1665 639L1651 637L1645 641L1640 637L1633 636L1602 641L1575 657L1562 661L1538 664L1534 659L1512 646L1503 652L1503 641L1471 618L1458 602L1449 602L1443 609L1437 626L1431 665L1439 674L1449 674L1453 679L1442 689L1449 744L1453 750L1449 756L1445 784L1449 791L1462 798L1468 797L1462 802L1450 802L1444 798L1432 809L1424 812L1414 810L1408 812L1388 798L1373 775L1369 775L1365 781L1361 779L1359 773L1367 767L1362 762L1338 756L1323 755L1301 744L1296 746L1297 752L1292 757L1286 752L1295 747L1293 742L1273 733L1264 733L1252 738L1254 743L1261 743L1266 747L1271 746L1277 750L1275 753L1267 751L1264 753L1250 789L1243 794L1212 796L1203 794L1191 783L1187 775L1191 757L1189 741L1186 737L1179 735L1175 739L1172 750L1172 780L1175 806L1190 848L1202 861L1211 892L1226 918L1222 930L1224 935L1237 939L1290 980L1324 1001L1352 1027L1368 1037L1384 1067L1388 1068L1398 1062L1409 1076L1419 1071L1425 1063L1464 984L1502 941L1524 929L1547 886L1572 866L1581 851ZM2328 615L2361 567L2365 552L2356 533L2318 481L2306 455L2255 402L2227 390L2216 388L2204 393L2198 390L2190 391L2184 395L2179 393L2135 396L2130 398L2121 393L2116 398L2114 390L2098 381L2086 370L2081 368L2069 368L2036 383L2000 403L1983 417L1964 440L1957 456L1954 481L1959 493L1957 498L1959 501L1969 511L1986 521L2005 538L2020 546L2030 549L2040 565L2051 564L2052 572L2063 574L2102 654L2113 687L2110 694L2112 718L2131 741L2140 746L2167 776L2175 779L2188 802L2186 810L2190 817L2196 813L2201 793L2200 788L2207 765L2219 738L2236 722L2250 701L2289 657L2297 646L2298 641L2302 640L2318 626L2320 617ZM2185 397L2188 400L2184 399ZM1142 603L1121 610L1100 603L1096 604L1091 617L1090 630L1092 643L1106 668L1110 686L1123 720L1134 725L1148 716L1152 709L1158 708L1167 715L1173 730L1178 731L1181 725L1198 711L1202 704L1196 698L1197 693L1203 688L1199 669L1189 649ZM890 584L873 567L858 564L843 570L841 579L835 583L827 584L823 587L823 584L827 583L829 579L825 575L816 578L812 583L812 591L817 600L820 613L830 623L824 628L825 652L831 660L844 670L866 674L870 668L880 661L894 636L900 630L910 627L912 623L912 614L902 607L902 598L898 594L893 594ZM2784 1199L2770 1195L2761 1197L2754 1201L2743 1214L2732 1235L2726 1259L2730 1268L2740 1269L2759 1254L2757 1248L2744 1246L2745 1228L2758 1225L2783 1204ZM2167 2738L2194 2757L2207 2773L2213 2773L2218 2754L2218 2737L2213 2728L2203 2725L2187 2729L2170 2731L2167 2734ZM766 552L754 553L757 545L750 540L742 553L744 564L756 570L745 576L746 586L758 596L771 595L775 585L757 570L766 565L769 569L775 570L783 559L779 555ZM1679 1463L1648 1479L1646 1483L1661 1492L1668 1492L1675 1488L1673 1482L1678 1485L1683 1485L1693 1478L1697 1470L1695 1464ZM1929 2699L1943 2697L1964 2705L1971 2703L1974 2699L1968 2689L1949 2689L1941 2686L1926 2688L1924 2692ZM2810 1212L2822 1231L2827 1232L2829 1227L2827 1220L2812 1204L2803 1200L2796 1203L2797 1208ZM2628 1820L2633 1828L2640 1825L2650 1828L2656 1819L2656 1813L2651 1809L2642 1818L2639 1813L2634 1812L2630 1815ZM761 497L767 504L800 504L806 500L801 496L785 497L767 494ZM777 581L781 581L794 570L795 562L790 555L786 557L785 563L779 570L775 577Z"/>
 <path class="oe" d="M2082 1433L2085 1420L2082 1411L2071 1394L2033 1379L1996 1357L1964 1329L1962 1317L1952 1298L1926 1276L1917 1271L1909 1272L1882 1227L1883 1218L1886 1213L1896 1210L1909 1194L1928 1188L1934 1177L1938 1174L1941 1175L1947 1186L1958 1196L1966 1197L1972 1203L1979 1198L2000 1173L2000 1167L1981 1159L1961 1154L1864 1174L1853 1173L1819 1162L1809 1165L1806 1187L1812 1198L1824 1205L1833 1206L1844 1229L1857 1242L1862 1242L1865 1236L1870 1232L1880 1229L1908 1276L1912 1292L1910 1301L1905 1308L1880 1301L1875 1305L1858 1328L1841 1330L1832 1324L1827 1330L1839 1427L1842 1435L1863 1458L1869 1462L1874 1461L1875 1443L1897 1447L1934 1442L1951 1433L2009 1411L2038 1423L2047 1432L2058 1438L2076 1444L2084 1439Z"/>
@@ -293,74 +602,109 @@ blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--
 <text x="1560" y="1990" text-anchor="middle" class="lolland">LOLLAND</text>
 <g class="chip groen" transform="translate(2005 1640)"><rect x="0" y="-52" width="322" height="122" rx="5"/><text x="20" y="2" text-anchor="start" class="c1">Før: 30 min.</text><text x="20" y="46" text-anchor="start" class="c2">5,9 km med færgen</text></g>
 <g class="chip roed" transform="translate(1036 1836)"><rect x="0" y="-52" width="412" height="162" rx="5"/><text x="20" y="2" text-anchor="start" class="c1">Nu: 60 min.</text><text x="20" y="46" text-anchor="start" class="c2">15,4 km i bil til Kragenæs</text><text x="20" y="86" text-anchor="start" class="c2">og 10,2 km med færgen</text></g>
-</svg></div><ul class="f-legende"><li class="g"><b>Før: 30 min.</b> 5,9 km med færgen fra Bandholm.</li><li class="r"><b>Nu: 60 min.</b> 15,4 km i bil til Kragenæs og 10,2 km med færgen.</li></ul><figcaption><a href="omvejen.html">Se hele omvejen</a>. Afstandene er målt i Google Earth, og tiderne er uden ventetid: <a href="kilder.html#forsiden">kilder</a>.</figcaption></figure>
+</svg></div></figure>
 </section>
 
-<section class="f-tal" aria-label="Følgerne i to tal"><div class="n-ind">
-<div><p class="f-t"><s>9,2</s><i aria-hidden="true">→</i><span class="sr"> til </span>5,8</p><h2>afgange om dagen</h2><p>Så mange sejlede der i snit i 2023 og i 2026, januar til september. For 2027 lægger kommunen op til fire.</p><a class="f-pil" href="konsekvenser.html">Se afgangene</a></div>
-<div><p class="f-t">+220</p><h2>ton CO2 om året</h2><p>Vores eget regnestykke: de samme ture sejlet fra Kragenæs i stedet for Bandholm, plus bilernes omvej.</p><a class="f-pil" href="kilder.html#k-co2">Se regnestykket</a></div>
+<section class="bil" id="oeerne">
+<img class="bg" src="billeder/f-havn-900.webp" srcset="billeder/f-havn-900.webp 900w, billeder/f-havn-1800.webp 1800w" sizes="100vw" width="1800" height="1350" alt="Havnen på Askø en stille sommerdag med både ved broerne." loading="lazy" decoding="async">
+<div class="paa"><div class="n-ind"><h2>Her bor 46 mennesker hele året.</h2>
+<p class="tekst">Der er over 250 sommerhuse og otte landbrug og frugtavlere. Alle skal med den samme færge.</p>
+<p class="kilde">Kilder: <a href="kilder.html#forsiden">Danmarks Statistik, Lex og Lolland Færgefart</a></p></div></div>
+</section>
+
+<section class="to" id="afgange"><div class="n-ind">
+<div class="a"><p class="maerke">Hvad koster det øerne?</p>
+<h2>Ni afgange om dagen blev til <mark>under seks.</mark></h2></div>
+<ul class="f faerger" role="img" aria-label="Ni færger. Seks er tilbage, tre er væk."><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" class=vaek loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" class=vaek loading="lazy" decoding="async"></li><li><img src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" class=vaek loading="lazy" decoding="async"></li></ul>
+<div class="b"><p class="tekst">9,2 om dagen i 2023. 5,8 i 2026. For 2027 lægger kommunen op til fire.</p>
+<p class="kilde">Kilde: <a href="https://www.statistikbanken.dk/SKIB31">Danmarks Statistik</a> og <a href="https://www.dr.dk/nyheder/indland/bruger-lolland-oe-stoette-fra-regeringen-rigtigt-hvis-faerger-faar-sparekniven-politiker-kraever">DR, 20. september 2026</a>. 2026 er januar til september.</p>
+<a class="videre" href="konsekvenser.html">Se, hvem det rammer</a></div>
 </div></section>
 
-<section class="f-nat"><div class="n-ind">
-<h2>Om natten kan færgen ikke længere kaldes ud.</h2>
-<div><p>Før kunne færgen kaldes ud, hvis politi, brandvæsen eller læge skulle til Askø eller Lilleø om natten. Det stoppede 31. maj 2026.</p><p>Øernes egne brandvagter kan slukke en mindre brand. Der kan komme folk med hurtigbåd, og syge kan hentes med helikopter. Men brandbilen bliver på Lolland.</p><p class="f-kilde">Kilde: <a href="https://www.beredskabsinfo.dk/brandvaesen/aendrer-dimensioneringsplan-efter-nedlaeggelse-af-natfaergeberedskab/">Beredskabsinfo, august 2026</a></p></div>
+<section class="bil nat" id="natten">
+<img class="bg" src="billeder/f-leje-askoe-800.webp" srcset="billeder/f-leje-askoe-800.webp 800w, billeder/f-leje-askoe-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Det tomme færgeleje på Askø." loading="lazy" decoding="async">
+<div class="paa"><div class="n-ind"><h2>Om natten kan færgen ikke længere kaldes ud.</h2>
+<p class="tekst">Det stoppede 31. maj 2026. Øerne har egne brandvagter, og syge kan hentes med helikopter. <b>Men brandbilen bliver på Lolland.</b></p>
+<p class="kilde">Kilde: <a href="https://www.beredskabsinfo.dk/brandvaesen/aendrer-dimensioneringsplan-efter-nedlaeggelse-af-natfaergeberedskab/">Beredskabsinfo, august 2026</a></p></div></div>
+</section>
+
+<section class="to omv hoest" id="hoesten"><div class="n-ind">
+<div class="a"><h2>Høsten skal med færgen.</h2></div>
+<figure class="f foto"><img src="billeder/b20-cd3100ea.webp" width="1240" height="1122" alt="Kasser med røde æbler på en lastbil om bord på færgen." loading="lazy" decoding="async"></figure>
+<div class="b"><p class="tekst">Et af øernes landbrug siger, at omvejen koster 400.000 kr. om året.</p>
+<p class="kilde">Kilde: <a href="https://www.folketidende.dk/nyheder/o-landmaend-i-chok-sa-kan-vi-lige-sa-godt-laegge-det-hele-brak/5028305">Folketidende, 9. september 2025</a></p>
+<blockquote>“Askø dør, hvis vi ikke kan komme hjem.”</blockquote>
+<p class="kilde cit">Formanden for grundejerforeningen på Askø Strandvig. Folketidende, juli 2023</p></div>
 </div></section>
 
-<section class="f-penge"><div class="n-ind">
-<h2>Og besparelsen?</h2>
-<p class="f-led">Kommunen ville spare 6,9 mio. kr. om året på færgerne. Kun 0,2 mio. af dem er udgifter i Bandholm, der forsvinder. Hvor meget af resten der kræver, at færgen flyttes, har kommunen ikke vist.</p>
-<div class="f-bjaelke" role="img" aria-label="Af 6,9 mio. kr. er 0,2 mio. sat på Bandholm, 4,8 mio. er færre afgange og timer på alle tre færgeruter, og 1,9 mio. kræver en elfærge, som er sat i bero.">
-<div class="f-bj"><i class="a" style="flex:2"></i><i class="b" style="flex:48"></i><i class="c" style="flex:19"></i></div>
-<ul>
-<li class="a"><b>0,2 mio. kr.</b> Bolig til mandskabet og havneafgifter i Bandholm.</li>
-<li class="b"><b>4,8 mio. kr.</b> Især færre afgange og færre timer på alle tre ruter.</li>
-<li class="c"><b>1,9 mio. kr.</b> Kræver en ny elfærge. Købet er sat i bero.</li>
-</ul>
+<section class="to penge" id="pengene"><div class="n-ind">
+<div class="a"><p class="maerke">Og hvad sparer kommunen så?</p>
+<h2>Besparelsen er <mark>færre afgange.</mark></h2></div>
+<div class="f"><div class="bj" role="img" aria-label="Af 6,9 mio. kr. er 4,8 mio. især færre afgange, 1,9 mio. kræver en elfærge, og 0,2 mio. er udgifter i Bandholm."><i class="m"></i><i class="e"></i><i class="g"></i></div>
+<ul class="forkl"><li><b>4,8 mio.</b> Især færre afgange på alle tre ruter.</li><li><b>1,9 mio.</b> Kræver en ny elfærge. Købet er sat i bero.</li><li><b>0,2 mio.</b> Udgifter i Bandholm: bolig til mandskabet og havneafgifter.</li></ul></div>
+<div class="b"><p class="tekst"><b>Man kan altid spare ved at sejle mindre. Det har ikke noget med Bandholm at gøre.</b></p>
+<p class="kilde">Det er kommunens egen opgørelse af de 6,9 mio. kr. om året. Kilde: <a href="https://www.lolland.dk/om-kommunen/presse-og-kommunikation/nyheder/om-faergestrategien">Lolland Kommune, Om færgestrategien</a></p></div>
+</div></section>
+
+<section class="fk" id="grafen" aria-label="Graf: afgange, kilometer og udgifter" style="--px:78.296%;--bw:2.572%;--pw:6.109%;--h23:73.206%;--stop:24.759%"><div class="fk-ind fk-graf"><div class="fk-scene">
+<div class="fk-hoved"><h3><span>Færre ture.</span> <span>Flere kilometer.</span></h3></div>
+<div class="fk-krop"><div class="fk-skilt"><b><span>Her begynder</span> <span>færgekaosset</span></b><small>21. september 2023.<br> Byrådet vedtog færgestrategien.</small></div>
+<i class="fk-stolpe"></i><div class="fk-felt"><div class="fk-aflaes"><strong>Afgange til Askø om dagen, i gennemsnit</strong></div>
+<div class="fk-plot"><i class="fk-b" style="--x:0%;--h:50.863%"></i><i class="fk-b" style="--x:3.215%;--h:50.236%"></i><i class="fk-b" style="--x:6.431%;--h:51.156%"></i><i class="fk-b" style="--x:9.646%;--h:51.244%"></i><i class="fk-b" style="--x:12.862%;--h:53.093%"></i><i class="fk-b" style="--x:16.077%;--h:53.502%"></i><i class="fk-b" style="--x:19.293%;--h:52.646%"></i><i class="fk-b" style="--x:22.508%;--h:51.441%"></i><i class="fk-b" style="--x:25.723%;--h:71.454%"></i><i class="fk-b" style="--x:28.939%;--h:56.088%"></i><i class="fk-b" style="--x:32.154%;--h:58.236%"></i><i class="fk-b" style="--x:35.37%;--h:61.698%"></i><i class="fk-b" style="--x:38.585%;--h:65.989%"></i><i class="fk-b" style="--x:41.801%;--h:60.011%"></i><i class="fk-b" style="--x:45.016%;--h:64.285%"></i><i class="fk-b" style="--x:48.232%;--h:62.685%"></i><i class="fk-b" style="--x:51.447%;--h:63.847%"></i><i class="fk-b" style="--x:54.662%;--h:63.518%"></i><i class="fk-b" style="--x:57.878%;--h:64.592%"></i><i class="fk-b" style="--x:61.093%;--h:64.702%"></i><i class="fk-b" style="--x:64.309%;--h:63.694%"></i><i class="fk-b" style="--x:67.524%;--h:72.394%"></i><i class="fk-b" style="--x:70.74%;--h:71.89%"></i><i class="fk-b" style="--x:73.955%;--h:73.206%"></i><i class="fk-b" style="--x:80.064%;--h:59.585%"></i><i class="fk-b" style="--x:83.28%;--h:55.408%"></i><i class="fk-b" style="--x:86.495%;--h:46.418%"></i><i class="fk-b fk-plan" style="--x:97.428%;--h:32%"></i><span class="fk-v fk-lille fk-skjul" style="--c:1.286%;--x:0%;--r:2.572%;--h:50.863%">6,4</span><span class="fk-v fk-v23 fk-skjul" style="--c:75.241%;--x:73.955%;--r:76.527%;--h:73.206%">9,2</span><span class="fk-v fk-v26" style="--c:87.781%;--x:86.495%;--r:89.068%;--h:46.418%">5,8</span><span class="fk-v fk-fire" style="--c:98.714%;--h:32%">4</span><div class="fk-k fk-u"><div class="fk-vej"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="fk-kant fk-tynd" d="M237.94 326.36L270.1 315.41L302.25 373.83L334.41 322.71L366.56 319.06L398.71 330.01L430.87 339.14L463.02 351.92L495.18 309.93L527.33 359.22L559.49 339.14L591.64 362.87L623.79 309.93L655.95 337.32L688.1 284.37L720.26 253.34L752.41 267.94"/><path class="fk-kant" d="M752.41 267.94L813.5 295.33L845.66 275.25"/><path class="fk-linje fk-tynd" d="M237.94 326.36L270.1 315.41L302.25 373.83L334.41 322.71L366.56 319.06L398.71 330.01L430.87 339.14L463.02 351.92L495.18 309.93L527.33 359.22L559.49 339.14L591.64 362.87L623.79 309.93L655.95 337.32L688.1 284.37L720.26 253.34L752.41 267.94"/><path class="fk-linje" d="M752.41 267.94L813.5 295.33L845.66 275.25"/></svg><i class="fk-pt" style="--x:75.241%;--y:73.206%"></i><i class="fk-pt" style="--x:84.566%;--y:72.475%"></i><span class="fk-foer" style="--x:75.241%;--y:73.206%">40,1 mio.</span></div><span class="fk-ende" style="--x:84.566%;--y:72.475%">39,7 <em>mio. kr.</em></span></div><div class="fk-k fk-m"><div class="fk-vej"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="fk-kant fk-tynd" d="M12.86 490.08L45.02 497.75L77.17 488.56L109.32 487.69L141.48 467.74L173.63 465.1L205.79 473.65L237.94 485.7L270.1 283.67L302.25 439.25L334.41 417.77L366.56 383.15L398.71 338.46L430.87 400.03L463.02 357.3L495.18 373.29L527.33 359.92L559.49 364.97L591.64 354.22L623.79 353.13L655.95 336.71L688.1 253.7L720.26 281.09L752.41 267.94"/><path class="fk-kant" d="M752.41 267.94L813.5 343.73L845.66 100.61"/><path class="fk-linje fk-tynd" d="M12.86 490.08L45.02 497.75L77.17 488.56L109.32 487.69L141.48 467.74L173.63 465.1L205.79 473.65L237.94 485.7L270.1 283.67L302.25 439.25L334.41 417.77L366.56 383.15L398.71 338.46L430.87 400.03L463.02 357.3L495.18 373.29L527.33 359.92L559.49 364.97L591.64 354.22L623.79 353.13L655.95 336.71L688.1 253.7L720.26 281.09L752.41 267.94"/><path class="fk-linje" d="M752.41 267.94L813.5 343.73L845.66 100.61"/></svg><i class="fk-pt" style="--x:75.241%;--y:73.206%"></i><i class="fk-pt" style="--x:84.566%;--y:89.939%"></i><span class="fk-foer" style="--x:75.241%;--y:73.206%">39.400</span></div><span class="fk-ende" style="--x:84.566%;--y:89.939%">48.400 <em>km</em></span></div></div><span class="fk-a fk-a0" style="--c:1.286%">2000</span><span class="fk-a" style="--c:17.363%">2005</span><span class="fk-a" style="--c:33.441%">2010</span><span class="fk-a" style="--c:49.518%">2015</span><span class="fk-a" style="--c:65.595%">2020</span><span class="fk-a" style="--c:75.241%">2023</span><span class="fk-a" style="--c:87.781%">2026</span><span class="fk-a fk-ap" style="--c:98.714%">Planen</span></div></div></div>
+<p class="fk-note"><span>Kurverne viser udviklingen. De store prikker er de år, vi sammenligner.</span><span>2026 er kun januar til september.</span></p>
+<fieldset class="fk-valg"><legend>Læg kurver oven på søjlerne</legend>
+<div class="fk-m"><label class="fk-knap"><input type="checkbox" role="switch" id="fk-m" checked aria-describedby="fk-ms"><span class="fk-kon" aria-hidden="true"></span><span class="fk-lang">Vis kilometer sejlet</span><span class="fk-kort">Kilometer</span></label><p class="fk-svar" id="fk-ms"><b>24&nbsp;% færre ture. 23&nbsp;% flere kilometer.</b>Færgen sejlede 39.400 km i 2023 og 48.400 km i 2025. Så langt har den ikke sejlet i noget andet år siden 2000.</p></div>
+<div class="fk-u"><label class="fk-knap"><input type="checkbox" role="switch" id="fk-u" aria-describedby="fk-us"><span class="fk-kon" aria-hidden="true"></span><span class="fk-lang">Vis udgifter</span><span class="fk-kort">Udgifter</span></label><p class="fk-svar" id="fk-us"><b>Regningen er næsten den samme.</b>Askø, Fejø og Femø kostede tilsammen cirka 40 mio. kr. i både 2023 og 2025. Kommunen gør ikke Askø op for sig.</p></div>
+</fieldset>
+<div class="fk-bund"><details><summary>Se alle tallene</summary><table><thead><tr><th scope="col">År</th><th scope="col">Afgange om dagen</th><th scope="col">Bebo&shy;ere</th><th scope="col">Passa&shy;gerer</th><th scope="col">Kilo&shy;meter</th><th scope="col">Udgifter, mio.&nbsp;kr.</th></tr></thead><tbody><tr><th scope="row">2000</th><td>6,4</td><td>55</td><td>35.000</td><td>27.500</td><td>ingen tal</td></tr><tr><th scope="row">2001</th><td>6,3</td><td>54</td><td>32.000</td><td>27.000</td><td>ingen tal</td></tr><tr><th scope="row">2002</th><td>6,4</td><td>57</td><td>37.000</td><td>27.500</td><td>ingen tal</td></tr><tr><th scope="row">2003</th><td>6,4</td><td>56</td><td>34.000</td><td>27.600</td><td>ingen tal</td></tr><tr><th scope="row">2004</th><td>6,6</td><td>55</td><td>35.000</td><td>28.700</td><td>ingen tal</td></tr><tr><th scope="row">2005</th><td>6,7</td><td>55</td><td>35.000</td><td>28.800</td><td>ingen tal</td></tr><tr><th scope="row">2006</th><td>6,6</td><td>56</td><td>30.000</td><td>28.300</td><td>ingen tal</td></tr><tr><th scope="row">2007</th><td>6,4</td><td>53</td><td>30.000</td><td>27.700</td><td>36,9</td></tr><tr><th scope="row">2008</th><td>8,9</td><td>47</td><td>42.000</td><td>38.600</td><td>37,5</td></tr><tr><th scope="row">2009</th><td>7,0</td><td>46</td><td>40.000</td><td>30.200</td><td>34,3</td></tr><tr><th scope="row">2010</th><td>7,3</td><td>43</td><td>42.000</td><td>31.400</td><td>37,1</td></tr><tr><th scope="row">2011</th><td>7,7</td><td>37</td><td>39.000</td><td>33.200</td><td>37,3</td></tr><tr><th scope="row">2012</th><td>8,2</td><td>37</td><td>40.000</td><td>35.600</td><td>36,7</td></tr><tr><th scope="row">2013</th><td>7,5</td><td>37</td><td>40.000</td><td>32.300</td><td>36,2</td></tr><tr><th scope="row">2014</th><td>8,0</td><td>37</td><td>47.000</td><td>34.600</td><td>35,5</td></tr><tr><th scope="row">2015</th><td>7,8</td><td>39</td><td>42.000</td><td>33.700</td><td>37,8</td></tr><tr><th scope="row">2016</th><td>8,0</td><td>39</td><td>39.000</td><td>34.500</td><td>35,1</td></tr><tr><th scope="row">2017</th><td>7,9</td><td>34</td><td>41.000</td><td>34.200</td><td>36,2</td></tr><tr><th scope="row">2018</th><td>8,1</td><td>36</td><td>42.000</td><td>34.800</td><td>34,9</td></tr><tr><th scope="row">2019</th><td>8,1</td><td>36</td><td>42.000</td><td>34.800</td><td>37,8</td></tr><tr><th scope="row">2020</th><td>8,0</td><td>37</td><td>50.000</td><td>35.700</td><td>36,3</td></tr><tr><th scope="row">2021</th><td>9,0</td><td>37</td><td>50.000</td><td>40.200</td><td>39,2</td></tr><tr><th scope="row">2022</th><td>9,0</td><td>34</td><td>44.000</td><td>38.700</td><td>40,9</td></tr><tr><th scope="row">2023</th><td>9,2</td><td>34</td><td>40.000</td><td>39.400</td><td>40,1</td></tr><tr><th scope="row">2024</th><td>7,4</td><td>27</td><td>37.000</td><td>35.300</td><td>38,6</td></tr><tr><th scope="row">2025</th><td>6,9</td><td>36</td><td>33.000</td><td>48.400</td><td>39,7</td></tr><tr><th scope="row">2026*</th><td>5,8</td><td>40</td><td>ingen tal</td><td>ingen tal</td><td>ingen tal</td></tr></tbody></table><p>* Januar til september. Beboere er talt 1. januar. En passager, der tager frem og tilbage, tæller to gange. Passagerer er i hele tusinder. Kilometer er vores regnestykke: Danmarks Statistiks ture gange sejlafstanden, 11,8 km tur-retur over Bandholm og 20,4 km over Kragenæs. Udgifter er driften af alle tre færger, før billetter og tilskud, regnet om til 2025-priser. De begynder i 2007. Passagertallene viser ikke, hvorfor der er blevet færre.</p></details></div>
+</div><div class="fk-mere"><p class="led">I marts 2026 besluttede byrådet, at Askø, Fejø og Femø skal deles om to færger i stedet for tre. Der er lagt op til, at Askø og Lilleø går fra syv daglige afgange til fire.</p><p class="kilde"><a href="https://www.statistikbanken.dk/SKIB31">Danmarks Statistik</a>, begge ruter. 9,2 og 5,8 er de ture, der faktisk er sejlet, i snit pr. dag. 2026 er foreløbige tal fra januar til september. DR, <a href="https://www.dr.dk/nyheder/indland/bruger-lolland-oe-stoette-fra-regeringen-rigtigt-hvis-faerger-faar-sparekniven-politiker-kraever">20. september</a> og <a href="https://www.dr.dk/nyheder/indland/skoler-og-plejehjem-lukker-budgetaftale-paa-plads-i-en-af-landets-fattigste-kommuner">30. september 2026</a>, og <a href="https://www.lolland.dk/om-kommunen/presse-og-kommunikation/nyheder/om-faergestrategien">Lolland Kommune</a>. Sejlplanen for 2027 var stadig til forhandling i november 2026.</p></div></section>
+
+<section class="to omv pris" id="prisen"><div class="n-ind">
+<div class="a"><p class="maerke">Og prisen for øerne?</p>
+<h2>Den har ingen regnet på.</h2></div>
+<figure class="f foto hoej"><img src="billeder/f-sti-800.webp" srcset="billeder/f-sti-800.webp 800w, billeder/f-sti-1200.webp 1200w" sizes="(min-width:900px) 45vw, 100vw" width="1200" height="1600" alt="En sti gennem græsset ned til vandet på Askø." loading="lazy" decoding="async"></figure>
+<div class="b"><blockquote>“Det er jo ikke den opgave, vi blev stillet.”</blockquote>
+<p class="kilde cit">Firmaet COWI, der lavede kommunens analyse, da en pendler på borgermødet 2. september 2026 spurgte, hvorfor følgerne for øboerne ikke var med. <a href="https://www.youtube.com/watch?v=a_Y0KalePbM&amp;t=4365s">Hør svaret på YouTube</a></p>
+<p class="tekst">COWI skriver selv, at følgerne for bosætning og erhverv bør med. Øerne bad om regnestykket. 3. november 2026 svarede kommunen nej.</p>
+<p class="kilde">Kilder: <a href="https://dagsordener.lolland.dk/Vis/Pdf/bilag/b3bf63d9-7fc7-4292-aa6b-c2237b1c2c8c">COWI’s rapport</a>, side 7 og 28, og <a href="https://dagsordener.lolland.dk/Vis/Pdf/bilag/8391208e-e735-4caa-aed9-0f8f833f7e73">referatet fra 3. november 2026</a></p>
+<a class="videre" href="pengene.html">Se pengene og rapporten</a></div>
+</div></section>
+
+<section class="ord" id="ordene"><div class="n-ind">
+<p class="maerke">Hvad siger politikerne selv?</p>
+<div class="ord-to">
+<div class="roeg" aria-hidden="true"><img class="r" src="billeder/b17-a7e762cc.webp" alt="" width="1575" height="625" loading="lazy" decoding="async"><img class="fg" src="billeder/b16-88cbc9cb.webp" alt="" width="988" height="520" loading="lazy" decoding="async"></div>
+<div class="q1"><blockquote>“Den bruger garanteret mere diesel, men vores mål, og det skal man holde sig for øje, er to el-færger i 2030.”</blockquote>
+<p class="kilde cit">Tine Vinther Clausen (V), dengang udvalgsformand. <a href="https://www.tv2east.dk/lolland/politikere-vil-spare-penge-nu-sejler-faerge-ture-uden-passagerer">TV2 Øst, 26. marts 2025</a></p>
+<p class="svar">I august 2026 satte byrådet købet af elfærger i bero.</p>
+<p class="kilde">Kilde: <a href="https://dagsordener.lolland.dk/vis?id=0c1e1c52-5fc6-49d2-bea1-cf38979f9b5f">byrådets referat 27. august 2026, punkt 3</a>. Vi har regnet omvejen til 220 ton CO2 mere om året: <a href="kilder.html#k-co2">se regnestykket</a>.</p></div>
+<div class="q2"><blockquote>“Allerede nu har vi omlagt planen for, at Askøfærgen sejler til Kragenæs. Det skulle vi have ventet med.”</blockquote>
+<p class="kilde cit">Henrik Jacobsen (K), formand for færgeudvalget fra 2026. <a href="https://www.folketidende.dk/nyheder/stor-faerge-indrommelse-i-jagten-pa-borgmesterkaeden/5075208">Folketidende, 31. oktober 2025</a></p>
+<a class="videre" href="forloebet.html">Se, hvem der sagde og stemte hvad</a></div>
 </div>
-<p class="f-kilde">Kilde: <a href="https://www.lolland.dk/om-kommunen/presse-og-kommunikation/nyheder/om-faergestrategien">Lolland Kommune, Om færgestrategien</a>. Det er kommunens egne tal.</p>
-<a class="f-pil" href="pengene.html">Se pengene</a>
 </div></section>
 
-<section class="f-leje"><div class="n-ind">
-<figure><img src="billeder/b22-e640945a.webp" width="1700" height="957" alt="Askøfærgen ved færgelejet i Bandholm en vinterdag. På siden af færgen står der Askø - Bandholm." loading="lazy" decoding="async"><figcaption>Der står stadig Bandholm på færgen.</figcaption></figure>
-<div class="f-leje-tx">
-<h2>Færgelejet i Bandholm står klar.</h2>
-<ul>
-<li><b>Sat i stand i 2020.</b> Askøfærgen passer til lejet, som det er.</li>
-<li><b>Kommunens reserveleje.</b> Byrådet har selv besluttet at beholde Bandholm som reserve.</li>
-<li><b>Brugt i 2026.</b> Færgen har sejlet enkelte ture mellem Bandholm og Askø så sent som i august.</li>
-</ul>
-<p class="f-slag">Der skal bare besluttes noget.</p>
-<p class="f-kilde">Kilder: <a href="https://www.visitaskoe.dk/wp-content/uploads/2021/11/2021-Faerger-i-fremtiden.pdf">Lolland Færgefart, 2021</a>, <a href="https://www.lolland.dk/om-kommunen/presse-og-kommunikation/nyheder/om-faergestrategien">Lolland Kommune</a> og <a href="https://www.statistikbanken.dk/SKIB33">Danmarks Statistik</a>. Lejet er privatejet. I 2023 skrev kommunen, at den lejer det. <a href="omvejen.html#lejet">Læs mere</a></p>
-</div>
+<section class="to leje" id="lejet"><div class="n-ind">
+<div class="a"><p class="maerke">Kan det laves om?</p>
+<h2>Færgelejet i Bandholm <mark>står klar.</mark></h2></div>
+<figure class="f foto"><img src="billeder/b22-e640945a.webp" width="1700" height="957" alt="Askøfærgen ved færgelejet i Bandholm en vinterdag. På siden af færgen står der Askø - Bandholm." loading="lazy" decoding="async"></figure>
+<div class="b"><ul class="fakta"><li><b>Sat i stand i 2020.</b> Askøfærgen passer til lejet, som det er.</li><li><b>Kommunens reserveleje.</b> Det har byrådet selv besluttet.</li><li><b>Brugt i 2026.</b> Færgen har sejlet enkelte ture derfra.</li></ul>
+<p class="kilde">Lejet er privatejet, og kommunen lejer det. <a href="kilder.html#forsiden">Kilder</a>: Lolland Færgefart, Lolland Kommune og Danmarks Statistik.</p></div>
 </div></section>
 
-<section class="f-folk"><div class="n-ind">
-<h2>Det rammer alle, der skal til og fra øerne.</h2>
-<ul class="f-tre">
-<li><h3>46 bor her hele året.</h3><p>40 på Askø og 6 på Lilleø. Dertil kommer over 250 sommerhuse og gæsterne til dem.</p><p class="f-kilde"><a href="https://www.statistikbanken.dk/BEF4">Danmarks Statistik, 2026</a>, og <a href="https://lex.dk/Ask%C3%B8">Lex</a></p></li>
-<li><h3>En times arbejde. Syv timer på regningen.</h3><p>Det har en lokal elinstallatør regnet ud for et job på Askø. Før tog det to en halv time. Kunden betaler.</p><p class="f-kilde"><a href="kilder.html#k-elek">Høringssvar til kommunen</a></p></li>
-<li><h3>Høsten skal med færgen.</h3><p>Otte landbrug og frugtavlere. Et af dem siger, at omvejen koster 400.000 kr. om året i diesel og spildt arbejdstid.</p><p class="f-kilde"><a href="https://www.folketidende.dk/nyheder/o-landmaend-i-chok-sa-kan-vi-lige-sa-godt-laegge-det-hele-brak/5028305">Folketidende, 9. september 2025</a></p></li>
-</ul>
-<blockquote><p>“Askø dør, hvis vi ikke kan komme hjem.”</p><footer>Formanden for grundejerforeningen på Askø Strandvig. <a href="https://folketidende.dk/lolland/faerre-faerger-askoe-doer-hvis-vi-ikke-kan-komme-hjem">Folketidende, juli 2023</a></footer></blockquote>
-<a class="f-pil" href="konsekvenser.html">Se konsekvenserne</a>
+<section class="stoed" id="krav"><div class="n-ind">
+<div class="a"><p class="maerke">Altså</p>
+<ol><li>Turen tager dobbelt så lang tid.</li><li>Mere end hver tredje afgang er væk.</li><li>Besparelsen er færre afgange.</li><li>Ingen har regnet på prisen for øerne.</li><li>Elfærgerne er sat i bero.</li><li>Færgelejet står klar.</li></ol></div>
+<div class="f"><h2>Hvad venter I på?</h2>
+<p class="tekst"><b>Flyt Askøfærgen tilbage til Bandholm.</b></p>
+<div class="gaa"><a class="n-knap stor" href="https://www.bevarbandholm.dk/#Skrivunder">Skriv under</a><button class="n-knap stor lys n-del" type="button" hidden>Del siden</button></div>
+<p class="n-maal "><b>3.063 har skrevet under.</b> <span>Målet er 3.500.</span><i><s style="width:87.5%"></s></i></p>
+<p class="ogsaa">Knappen åbner underskriftssiden på bevarbandholm.dk. Vi beder også Lolland Kommune lægge hele regnestykket frem og Christiansborg kræve svar på ø-tilskuddet.</p></div>
 </div></section>
 
-<section class="f-krav"><div class="n-ind">
-<h2>Flyt færgen tilbage.</h2>
-<ol>
-<li><h3>Lad Askøfærgen sejle fra Bandholm igen.</h3><p>Og lad den igen kunne kaldes ud om natten.</p></li>
-<li><h3>Lolland Kommune: Læg hele regnestykket frem.</h3><p>Vis, hvad flytningen alene sparer, og hvad den koster i diesel, kilometer og timer.</p></li>
-<li><h3>Christiansborg: Kræv svar på ø-tilskuddet.</h3><p>Staten gav kommunen 24,3 mio. kr. i 2026, fordi den har småøer. Pengene er ikke øremærket. <a href="kilder.html#k-oe">Kilde</a></p></li>
-</ol>
-<div class="f-gaa"><a class="n-knap stor" href="https://www.bevarbandholm.dk/#Skrivunder">Skriv under</a><button class="n-knap stor lys n-del" type="button" hidden>Del siden</button><p class="n-maal lys"><b>3.063 har skrevet under.</b> <span>Målet er 3.500.</span><i><s style="width:87.5%"></s></i></p></div>
-<p class="f-note">Alle kan skrive under. Du behøver ikke bo på øerne. Allerede i marts 2025 kom <a href="https://www.bevarbandholm.dk/status-for-underskrifts-indsamlingen/">over 600 af underskrifterne</a> fra resten af Lolland.</p>
-</div></section>
-
-<section class="f-sagen"><div class="n-ind">
-<h2>Vil du se det hele?</h2>
-<p class="f-led">Tallene, kortene og forløbet ligger på fem sider. Kilderne står ved hvert tal.</p>
-<ul><li><a href="omvejen.html"><b>Omvejen</b><span>Kortet, turen og den tomme færge.</span><i aria-hidden="true">→</i></a></li><li><a href="konsekvenser.html"><b>Konsekvenserne</b><span>Afgangene, beboerne, landbruget og natten.</span><i aria-hidden="true">→</i></a></li><li><a href="pengene.html"><b>Pengene</b><span>Besparelsen, elfærgen og rapporten, der kom bagefter.</span><i aria-hidden="true">→</i></a></li><li><a href="forloebet.html"><b>Forløbet</b><span>Hvem sagde og stemte hvad, fra 2021 til nu.</span><i aria-hidden="true">→</i></a></li><li><a href="politiker.html"><b>Til politikere</b><span>Fem skridt, der får færgen tilbage til Bandholm.</span><i aria-hidden="true">→</i></a></li></ul>
+<section class="trin" id="sagen"><div class="n-ind">
+<h2>Tag sagen trin for trin.</h2>
+<ol class="kort5"><li><a href="omvejen.html"><div><b>Omvejen</b><span>Turen i dag, og den tomme færge.</span></div></a></li><li><a href="konsekvenser.html"><div><b>Konsekvenserne</b><span>Hvem det rammer, og hvad der sker om natten.</span></div></a></li><li><a href="pengene.html"><div><b>Pengene</b><span>Besparelsen, elfærgen og rapporten.</span></div></a></li><li><a href="forloebet.html"><div><b>Forløbet</b><span>Hvem sagde og stemte hvad.</span></div></a></li><li><a href="politiker.html"><div><b>Til politikere</b><span>Fem skridt, der får færgen tilbage.</span></div></a></li></ol>
 </div></section>
 </main>
 <footer class="n-bund"><div class="n-ind">
@@ -371,4 +715,49 @@ blockquote footer{margin-top:14px;font-size:.95rem;line-height:1.45;color:var(--
 <script>document.addEventListener('click',function(e){var m=document.querySelector('.n-menu');if(m&&m.open&&!m.contains(e.target))m.open=false});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)&&matchMedia('(min-width:901px) and (hover:hover)').matches){a.target='_blank';a.rel='noopener'}else if(a.host!==location.host)a.removeAttribute('target')},true);
 [].forEach.call(document.querySelectorAll('.n-del'),function(d){if(!navigator.share&&!navigator.clipboard)return;d.hidden=false;d.onclick=function(){var u=location.origin+location.pathname.replace(/[^/]*$/,'');if(navigator.share)navigator.share({title:'Bevar Bandholm',url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){d.textContent='Linket er kopieret';setTimeout(function(){d.textContent='Del siden'},3000)})}});</script>
-</body></html>
+<script>try{(function(){
+var D=[{"navn":"2000","v":6.3579,"x":1.286,"tekst":"6,4 afgange om dagen","p":{"y":53.918,"t":"35.000 passagerer"},"m":{"y":50.992,"t":"27.500 km"}},{"navn":"2001","v":6.2795,"x":4.502,"tekst":"6,3 afgange om dagen","p":{"y":49.296,"t":"32.000 passagerer"},"m":{"y":50.225,"t":"27.000 km"}},{"navn":"2002","v":6.3945,"x":7.717,"tekst":"6,4 afgange om dagen","p":{"y":56.999,"t":"37.000 passagerer"},"m":{"y":51.144,"t":"27.500 km"}},{"navn":"2003","v":6.4055,"x":10.932,"tekst":"6,4 afgange om dagen","p":{"y":52.377,"t":"34.000 passagerer"},"m":{"y":51.231,"t":"27.600 km"}},{"navn":"2004","v":6.6366,"x":14.148,"tekst":"6,6 afgange om dagen","p":{"y":53.918,"t":"35.000 passagerer"},"m":{"y":53.226,"t":"28.700 km"}},{"navn":"2005","v":6.6877,"x":17.363,"tekst":"6,7 afgange om dagen","p":{"y":53.918,"t":"35.000 passagerer"},"m":{"y":53.49,"t":"28.800 km"}},{"navn":"2006","v":6.5808,"x":20.579,"tekst":"6,6 afgange om dagen","p":{"y":46.215,"t":"30.000 passagerer"},"m":{"y":52.635,"t":"28.300 km"}},{"navn":"2007","v":6.4301,"x":23.794,"tekst":"6,4 afgange om dagen","p":{"y":46.215,"t":"30.000 passagerer"},"m":{"y":51.43,"t":"27.700 km"},"u":{"y":67.364,"t":"36,9 mio. kr."}},{"navn":"2008","v":8.9317,"x":27.01,"tekst":"8,9 afgange om dagen","p":{"y":64.702,"t":"42.000 passagerer"},"m":{"y":71.633,"t":"38.600 km"},"u":{"y":68.459,"t":"37,5 mio. kr."}},{"navn":"2009","v":7.011,"x":30.225,"tekst":"7,0 afgange om dagen","p":{"y":61.621,"t":"40.000 passagerer"},"m":{"y":56.075,"t":"30.200 km"},"u":{"y":62.617,"t":"34,3 mio. kr."}},{"navn":"2010","v":7.2795,"x":33.441,"tekst":"7,3 afgange om dagen","p":{"y":64.702,"t":"42.000 passagerer"},"m":{"y":58.223,"t":"31.400 km"},"u":{"y":67.729,"t":"37,1 mio. kr."}},{"navn":"2011","v":7.7123,"x":36.656,"tekst":"7,7 afgange om dagen","p":{"y":60.08,"t":"39.000 passagerer"},"m":{"y":61.685,"t":"33.200 km"},"u":{"y":68.094,"t":"37,3 mio. kr."}},{"navn":"2012","v":8.2486,"x":39.871,"tekst":"8,2 afgange om dagen","p":{"y":61.621,"t":"40.000 passagerer"},"m":{"y":66.154,"t":"35.600 km"},"u":{"y":66.999,"t":"36,7 mio. kr."}},{"navn":"2013","v":7.5014,"x":43.087,"tekst":"7,5 afgange om dagen","p":{"y":61.621,"t":"40.000 passagerer"},"m":{"y":59.997,"t":"32.300 km"},"u":{"y":66.086,"t":"36,2 mio. kr."}},{"navn":"2014","v":8.0356,"x":46.302,"tekst":"8,0 afgange om dagen","p":{"y":72.404,"t":"47.000 passagerer"},"m":{"y":64.27,"t":"34.600 km"},"u":{"y":64.808,"t":"35,5 mio. kr."}},{"navn":"2015","v":7.8356,"x":49.518,"tekst":"7,8 afgange om dagen","p":{"y":64.702,"t":"42.000 passagerer"},"m":{"y":62.671,"t":"33.700 km"},"u":{"y":69.007,"t":"37,8 mio. kr."}},{"navn":"2016","v":7.9809,"x":52.733,"tekst":"8,0 afgange om dagen","p":{"y":60.08,"t":"39.000 passagerer"},"m":{"y":64.008,"t":"34.500 km"},"u":{"y":64.078,"t":"35,1 mio. kr."}},{"navn":"2017","v":7.9397,"x":55.949,"tekst":"7,9 afgange om dagen","p":{"y":63.161,"t":"41.000 passagerer"},"m":{"y":63.503,"t":"34.200 km"},"u":{"y":66.086,"t":"36,2 mio. kr."}},{"navn":"2018","v":8.074,"x":59.164,"tekst":"8,1 afgange om dagen","p":{"y":64.702,"t":"42.000 passagerer"},"m":{"y":64.578,"t":"34.800 km"},"u":{"y":63.713,"t":"34,9 mio. kr."}},{"navn":"2019","v":8.0877,"x":62.379,"tekst":"8,1 afgange om dagen","p":{"y":64.702,"t":"42.000 passagerer"},"m":{"y":64.687,"t":"34.800 km"},"u":{"y":69.007,"t":"37,8 mio. kr."}},{"navn":"2020","v":7.9617,"x":65.595,"tekst":"8,0 afgange om dagen","p":{"y":77.026,"t":"50.000 passagerer (corona)"},"m":{"y":66.329,"t":"35.700 km"},"u":{"y":66.268,"t":"36,3 mio. kr."}},{"navn":"2021","v":9.0493,"x":68.81,"tekst":"9,0 afgange om dagen","p":{"y":77.026,"t":"50.000 passagerer (corona)"},"m":{"y":74.63,"t":"40.200 km"},"u":{"y":71.563,"t":"39,2 mio. kr."}},{"navn":"2022","v":8.9863,"x":72.026,"tekst":"9,0 afgange om dagen","p":{"y":67.783,"t":"44.000 passagerer"},"m":{"y":71.891,"t":"38.700 km"},"u":{"y":74.666,"t":"40,9 mio. kr."}},{"navn":"2023","v":9.1507,"x":75.241,"tekst":"9,2 afgange om dagen","p":{"y":61.621,"t":"40.000 passagerer"},"m":{"y":73.206,"t":"39.400 km"},"u":{"y":73.206,"t":"40,1 mio. kr."}},{"navn":"2024","v":7.4481,"x":81.35,"tekst":"7,4 afgange om dagen","p":{"y":56.999,"t":"37.000 passagerer"},"m":{"y":65.627,"t":"35.300 km"},"u":{"y":70.467,"t":"38,6 mio. kr."}},{"navn":"2025","v":6.926,"x":84.566,"tekst":"6,9 afgange om dagen","p":{"y":50.837,"t":"33.000 passagerer"},"m":{"y":89.939,"t":"48.400 km"},"u":{"y":72.475,"t":"39,7 mio. kr."}},{"navn":"2026","v":5.8022,"x":87.781,"tekst":"5,8 afgange om dagen, januar til september"},{"navn":"Kommunens plan","v":4,"x":98.714,"tekst":"4 afgange om dagen"}],rod=document.querySelector('.fk'),felt=rod.querySelector('.fk-felt'),plot=rod.querySelector('.fk-plot'),ud=rod.querySelector('.fk-aflaes'),
+ b=[].slice.call(rod.querySelectorAll('.fk-b')),valgt=-1,start=ud.cloneNode(true),mrk=null,finger=matchMedia('(hover:none)').matches;
+function ny(t,k,s){var e=document.createElement(t);if(k)e.className=k;if(s!=null)e.textContent=s;return e}
+function til(k){return rod.querySelector('#fk-'+k).checked}
+start.appendChild(document.createTextNode(' '));
+start.appendChild(ny('span','fk-svag',(finger?'Tryk':'Peg')+' på et år og se tallene.'));
+function vis(i){
+ valgt=i;[].slice.call(rod.querySelectorAll('.fk-vp')).forEach(function(e){e.remove()});if(mrk){mrk.remove();mrk=null}
+ b.forEach(function(e,n){e.classList.toggle('fk-lys',n===i)});plot.classList.toggle('fk-har',i>=0);
+ ud.textContent='';
+ if(i<0){[].slice.call(start.cloneNode(true).childNodes).forEach(function(n){ud.appendChild(n)});felt.setAttribute('aria-valuetext','Intet år valgt');akser(null);return}
+ var r=D[i],s=r.navn+': '+r.tekst;
+ ud.appendChild(ny('span','fk-aar',r.navn));ud.appendChild(ny('strong','',r.tekst));
+ var rk=ny('span','fk-rk');
+ ['m','u'].forEach(function(k){if(!til(k)||i===27)return;var v=r[k],t=v?v.t:{p:'ingen passagertal endnu',m:'ingen km-tal endnu',u:i<7?'udgifter kendes fra 2007':'ingen udgifter endnu'}[k];
+  s+=', '+t;rk.appendChild(document.createTextNode(' '));rk.appendChild(ny('i','fk-'+k,t));
+  if(v){var d=ny('span','fk-pt fk-vp fk-'+k);d.style.setProperty('--x',r.x+'%');d.style.setProperty('--y',v.y+'%');d.style.zIndex=4;plot.appendChild(d)}});
+ ud.appendChild(rk);
+ if(i<27){mrk=ny('span','fk-a fk-valgt',r.navn);mrk.style.setProperty('--c',Math.max(1.6,r.x)+'%');felt.appendChild(mrk)}
+ akser(mrk);
+ felt.setAttribute('aria-valuenow',i);felt.setAttribute('aria-valuetext',s);
+}
+function akser(m){var q=m&&m.getBoundingClientRect();[].slice.call(felt.querySelectorAll('.fk-a:not(.fk-valgt)')).forEach(function(e){var a=e.getBoundingClientRect();e.style.opacity=q&&a.right>q.left-2&&a.left<q.right+2?0:1})}
+function find(e){var q=plot.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*100,m=0;D.forEach(function(r,i){if(Math.abs(r.x-x)<Math.abs(D[m].x-x))m=i});return m}
+var ned=-1;
+felt.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons){var i=find(e);if(i!==valgt)vis(i)}});
+felt.addEventListener('pointerdown',function(e){var i=find(e);ned=valgt;if(e.pointerType!=='mouse'&&i===ned)vis(-1);else vis(i)});
+felt.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')vis(-1)});
+/* rammen vises kun ved piletaster og Tab, aldrig ved mus */
+var tab=false;document.addEventListener('keydown',function(e){tab=e.key==='Tab'});document.addEventListener('pointerdown',function(){tab=false;felt.classList.remove('fk-tast')},true);
+felt.addEventListener('focus',function(){if(tab)felt.classList.add('fk-tast')});
+felt.addEventListener('blur',function(){felt.classList.remove('fk-tast');setTimeout(function(){if(!rod.querySelector('.fk-valg').contains(document.activeElement))vis(-1)},0)});
+felt.addEventListener('keydown',function(e){var k=e.key,i=valgt;
+ if(k==='ArrowRight'||k==='ArrowUp')i=i<0?0:Math.min(27,i+1);else if(k==='ArrowLeft'||k==='ArrowDown')i=i<0?27:Math.max(0,i-1);
+ else if(k==='Home')i=0;else if(k==='End')i=27;else if(k==='Escape')i=-1;else return;e.preventDefault();felt.classList.add('fk-tast');vis(i)});
+rod.querySelector('.fk-valg').addEventListener('change',function(){vis(valgt)});
+felt.tabIndex=0;felt.setAttribute('role','slider');felt.setAttribute('aria-label','Vælg et år med piletasterne');felt.setAttribute('aria-valuemin',0);felt.setAttribute('aria-valuemax',27);felt.setAttribute('aria-valuenow',0);
+vis(-1);
+/* faergerne sejler vaek */
+if('IntersectionObserver'in window&&b[0].animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ var st=rod.querySelector('.fk-stakke'),io=new IntersectionObserver(function(l){if(!l[0].isIntersecting)return;io.disconnect();
+  ['.fk-s2','.fk-s3'].forEach(function(q,n){[].slice.call(st.querySelectorAll(q+' .fk-vaek')).forEach(function(e,i){
+   e.animate([{opacity:1,transform:'none'},{opacity:1,transform:'none',offset:.15},{opacity:0,transform:'translateX(130%)'}],{duration:1000,delay:500+n*900+i*170,easing:'cubic-bezier(.5,0,.8,.6)',fill:'backwards'})})})
+ },{threshold:.35});io.observe(st)}
+})();}catch(e){}</script></body></html>
